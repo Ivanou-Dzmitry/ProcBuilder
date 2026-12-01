@@ -4,6 +4,7 @@
 }
 @media (prefers-color-scheme: dark){
   :root{ --ink:#e6e8ea; --muted:#a3abb3; --line:#363c43; --bg:#14171a; --card:#1b1d2c; --tint:#22243a; --link:#93a9ff; --pill:#6f64e0; }
+  .note.warn{background:#3a2e12;color:#f3e3bd}
 }
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Open Sans","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
@@ -43,6 +44,9 @@ th{background:var(--card)}
 kbd{display:inline-block;padding:0 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--card);font:14px/1.5 ui-monospace,Consolas,monospace}
 code{padding:1px 5px;border-radius:5px;background:var(--tint);font:14px ui-monospace,Consolas,monospace}
 .note{border-left:4px solid var(--accent);background:var(--tint);padding:10px 16px;border-radius:0 8px 8px 0;margin:18px 0}
+.note.warn{border-left-color:#d98a00;background:#fff4dc;color:#3b2a00}
+.note.warn ul{margin:6px 0 0;padding-left:20px}
+.note.warn li{margin:6px 0}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 .cta a{padding:9px 18px;border-radius:8px;background:var(--pill);color:#fff;text-decoration:none;font-weight:600}
 .cta a.alt{background:transparent;color:var(--link);border:1px solid var(--line)}

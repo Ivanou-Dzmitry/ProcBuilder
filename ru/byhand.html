@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вручную</title>
+<meta name="description" content="Тот же дом без аддона и что даёт автоматизация.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="hero">
+<h1>Вручную</h1>
+<p>Тот же дом без аддона и что даёт автоматизация.</p>
+
+</header>
+<div class="bar"><nav><a href="index.html">Руководство</a><span class="sep">·</span><a href="tutorial.html">Туториал</a><span class="sep">·</span><a href="preparation.html">Подготовка</a><span class="sep">·</span><a href="assembly.html">Сборка</a><span class="sep">·</span><a class="here" href="byhand.html">Вручную</a></nav><div class="lang"><a href="../byhand.html">ENG</a> <span class="sep">|</span> <a class="on" href="byhand.html">RU</a></div></div>
+<main>
+
+<p class="lead">Чтобы понять, что делает ProcBuilder, один раз соберите маленький дом руками.</p>
+<div class="step"><div class="num">1</div><div class="body"><h3>Возьмите один стеновой модуль</h3><p>Поставьте его там, где начинается южная стена.</p></div></div>
+<div class="step"><div class="num">2</div><div class="body"><h3>Сделайте южную стену</h3><p>Копируйте модуль вдоль X: <kbd>Shift</kbd>+<kbd>D</kbd>, затем <kbd>G</kbd> <kbd>X</kbd> и ширина модуля (3). Или модификатор Array, где Count это число модулей.</p></div></div>
+<div class="step"><div class="num">3</div><div class="body"><h3>Сделайте остальные стены</h3><p>Скопируйте ряд, поверните на 90 градусов (<kbd>R</kbd> <kbd>Z</kbd> <kbd>90</kbd>) и переместите на следующую сторону. Так для всех четырёх сторон. Лицо каждого модуля должно смотреть наружу.</p></div></div>
+<div class="step"><div class="num">4</div><div class="body"><h3>Добавьте этажи</h3><p>Скопируйте всё кольцо вверх на высоту этажа (<kbd>G</kbd> <kbd>Z</kbd> 3). На своих этажах используйте модули нижнего этажа, средние и верхний.</p></div></div>
+<div class="step"><div class="num">5</div><div class="body"><h3>Поправьте углы</h3><p>Там, где сходятся две стены, детали налезают друг на друга или остаётся щель. Двигайте или заменяйте их руками.</p></div></div>
+<div class="step"><div class="num">6</div><div class="body"><h3>Добавьте крышу</h3><p>Скопируйте плитки крыши, чтобы закрыть площадь, и положите их плашмя.</p></div></div>
+<div class="step"><div class="num">7</div><div class="body"><h3>Измените одну часть</h3><p>Выделите блок и замените его модуль. Чтобы изменить размер дома, повторите все шаги заново.</p></div></div>
+<h2>За и против</h2>
+<table><tr><th></th><th>Вручную</th><th>ProcBuilder</th></tr>
+<tr><td>Изменить размер дома</td><td>Переделывать копии</td><td>Поменять числа, нажать Regenerate</td></tr>
+<tr><td>Точность</td><td>Легко ошибиться с позицией или поворотом</td><td>Всё стоит по сетке и смотрит наружу</td></tr>
+<tr><td>Много зданий</td><td>Повторять всю работу</td><td>Использовать библиотеку, сохранять пресеты</td></tr>
+<tr><td>Замена частей</td><td>По одному блоку</td><td>Выделенные, все такие же или целая сторона</td></tr>
+<tr><td>Треугольники и экспорт</td><td>Самостоятельно</td><td>Счётчик и FBX одной кнопкой</td></tr>
+<tr><td>Форма</td><td>Любая, какую сможете смоделировать</td><td>Прямоугольник с плоской крышей</td></tr>
+<tr><td>Подготовка</td><td>Не нужна</td><td>Модули по правилам и с именами</td></tr>
+</table>
+<div class="note">Используйте ProcBuilder для коробки, а необычные формы дорабатывайте руками.</div>
+</main>
+<footer>ProcBuilder бесплатный, с открытым кодом, лицензия GPL v3 или новее. Blender 5.2+.</footer>
+</body>
+</html>

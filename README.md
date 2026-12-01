@@ -65,6 +65,10 @@ You do not have to rename collections by hand: model a module, select it, open *
 
 Looking for modules to start from? [ModuleModo](https://github.com/Ivanou-Dzmitry/ModuleModo) is a companion add-on that generates low-poly wall modules (windows, doors, corners, bay windows, balconies).
 
+## If you change the library later
+
+Modules are linked from the library file. Edited a module while Blender is open? Reload the library (Outliner > Blender File > Libraries > Reload) or reopen the file, then press **Regenerate**. Deleted or renamed a module the building uses? After reopening, that block is empty until you press **Regenerate**, which resets it to the default module, removes balconies that used it and lists the missing names in a warning. Presets fall back the same way. Details: [manual](ProcBuilding_manual_en.md).
+
 ## Manuals
 
 Quick tutorials for beginners are on the [website](https://ivanou-dzmitry.github.io/ProcBuilder/). Full step-by-step guides with every button and rule:

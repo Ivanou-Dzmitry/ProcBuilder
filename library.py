@@ -31,9 +31,13 @@ def scan_library(filepath):
 
 
 def ensure_collection_linked(filepath, collection_name):
-    """Return the named collection, linking it from filepath if it isn't already linked."""
+    """Return the named collection, linking it from filepath if it isn't already linked.
+
+    Returns None when the module can't be found. That includes a module that was deleted or
+    renamed in the library after the .blend was saved: Blender keeps a "missing" placeholder
+    for it, and instancing that would leave an invisible block with no warning."""
     existing = bpy.data.collections.get(collection_name)
-    if existing is not None and existing.library is not None:
+    if existing is not None and existing.library is not None and not existing.is_missing:
         return existing
 
     with bpy.data.libraries.load(filepath, link=True) as (data_from, data_to):
@@ -41,7 +45,10 @@ def ensure_collection_linked(filepath, collection_name):
             return None
         data_to.collections = [collection_name]
 
-    return bpy.data.collections.get(collection_name)
+    linked = data_to.collections[0] if data_to.collections else None
+    if linked is None or linked.is_missing:
+        return None
+    return linked
 
 
 def register():

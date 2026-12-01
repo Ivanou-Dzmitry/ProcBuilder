@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>By hand</title>
+<meta name="description" content="The same house without the add-on, and what automation gives you.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero">
+<h1>By hand</h1>
+<p>The same house without the add-on, and what automation gives you.</p>
+
+</header>
+<div class="bar"><nav><a href="index.html">Guide</a><span class="sep">·</span><a href="tutorial.html">Tutorial</a><span class="sep">·</span><a href="preparation.html">Preparation</a><span class="sep">·</span><a href="assembly.html">Assembly</a><span class="sep">·</span><a class="here" href="byhand.html">By hand</a></nav><div class="lang"><a class="on" href="byhand.html">ENG</a> <span class="sep">|</span> <a href="ru/byhand.html">RU</a></div></div>
+<main>
+
+<p class="lead">To understand what ProcBuilder does, build a small house yourself once.</p>
+<div class="step"><div class="num">1</div><div class="body"><h3>Take one wall module</h3><p>Put it where the south wall starts.</p></div></div>
+<div class="step"><div class="num">2</div><div class="body"><h3>Make the south wall</h3><p>Copy the module along X: <kbd>Shift</kbd>+<kbd>D</kbd>, then <kbd>G</kbd> <kbd>X</kbd> and the module width (3). Or use an Array modifier with Count = the number of modules.</p></div></div>
+<div class="step"><div class="num">3</div><div class="body"><h3>Make the other walls</h3><p>Copy the row, rotate it 90 degrees (<kbd>R</kbd> <kbd>Z</kbd> <kbd>90</kbd>) and move it to the next side. Do it for all four sides. The front of every module must look outward.</p></div></div>
+<div class="step"><div class="num">4</div><div class="body"><h3>Add floors</h3><p>Copy the whole ring up by the floor height (<kbd>G</kbd> <kbd>Z</kbd> 3). Use the ground-floor, middle and top modules on their floors.</p></div></div>
+<div class="step"><div class="num">5</div><div class="body"><h3>Fix the corners</h3><p>Where two walls meet, pieces overlap or leave a gap. Move or replace them by hand.</p></div></div>
+<div class="step"><div class="num">6</div><div class="body"><h3>Add the roof</h3><p>Copy roof tiles to cover the area and lay them flat.</p></div></div>
+<div class="step"><div class="num">7</div><div class="body"><h3>Change one part</h3><p>Select a block and replace its module. To resize the house, do all the steps again.</p></div></div>
+<h2>Pros and cons</h2>
+<table><tr><th></th><th>By hand</th><th>ProcBuilder</th></tr>
+<tr><td>Resize the house</td><td>Redo the copies</td><td>Change the numbers, press Regenerate</td></tr>
+<tr><td>Accuracy</td><td>Easy to misplace or mis-rotate a piece</td><td>Everything sits on the grid, facing outward</td></tr>
+<tr><td>Many buildings</td><td>Repeat all the work</td><td>Reuse the library, save presets</td></tr>
+<tr><td>Swap parts</td><td>One block at a time</td><td>Selected blocks, all matching, or a whole side</td></tr>
+<tr><td>Triangle count and export</td><td>You do it yourself</td><td>Counter and one-click FBX</td></tr>
+<tr><td>Shape</td><td>Anything you can model</td><td>Rectangle with a flat roof</td></tr>
+<tr><td>Preparation</td><td>None</td><td>Modules must follow the rules and names</td></tr>
+</table>
+<div class="note">Use ProcBuilder for the box and finish unusual shapes by hand.</div>
+</main>
+<footer>ProcBuilder is free and open source under GPL v3 or later. Blender 5.2+.</footer>
+</body>
+</html>

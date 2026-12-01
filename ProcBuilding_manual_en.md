@@ -1,4 +1,4 @@
-# ProcBuilder — Tutorial (v0.20.0)
+# ProcBuilder — Tutorial (v0.20.1)
 
 A Blender add-on that assembles a rectangular box-style building from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). It also includes a separate **Tools** section for post-processing arbitrary geometry, such as parapets and mesh cleanup, independently of the generator.
 
@@ -322,6 +322,38 @@ The **Presets** section (bottom of the panel, collapsed by default):
 A preset stores the **library path exactly as it was set** - if the files
 moved to another drive, edit the path in the `.json` itself, or in the
 **Library** field before saving.
+
+---
+
+## 7b. What happens if modules change or are deleted
+
+Modules are linked from the library file, not copied. So changes in the
+library reach the building, but not always immediately.
+
+> **Important.** This is the most common source of confusion - read it once.
+
+- **You edited a module** (same name). While the file is open Blender keeps
+  the old version, so a plain Regenerate **will not refresh it**. Reload the
+  library (Outliner → Blender File → Libraries → right-click the library →
+  Reload) or reopen the `.blend`. Then press **Regenerate**: sizes, offsets
+  and heights are calculated **when you generate**, so if you changed a
+  module's size or origin, gaps or overlaps remain until you do. The
+  triangle counter updates by itself.
+- **You deleted or renamed a module the building uses** (for example a
+  swapped block or a balcony). For the add-on a rename is the same as a
+  deletion. After you reopen the `.blend`, that block is **empty**
+  (invisible). Press **Regenerate**: the block returns to the default module
+  of its floor, balconies that used the module are **removed**, and a
+  warning lists the missing names
+  (`Not found in the library (...): PB_middle_StyleB`). Your other manual
+  changes stay.
+- **You deleted a default module.** No `PB_bottom_<Style>`: error, nothing is
+  built. No `middle`/`top`: `bottom` is used instead. No `roof`/
+  `underground`: that step is skipped. There is a warning in every case.
+- **Presets** behave the same: a missing module falls back to the default,
+  a balcony whose module is gone is not restored, and you get the same
+  warning. If the library itself or the style is missing it is an error and
+  your settings are left untouched.
 
 ---
 

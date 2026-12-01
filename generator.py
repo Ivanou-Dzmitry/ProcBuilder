@@ -74,10 +74,16 @@ _MESH_STATS_CACHE = {}
 
 def _mesh_stats(collection):
     """(triangle_count, vertex_count) for one module collection's mesh geometry, cached by
-    collection name."""
+    collection name. The cache entry also remembers a cheap fingerprint of the geometry, so a
+    module edited in the library (same name, new shape) and reloaded is counted afresh
+    instead of showing the old numbers until Blender restarts."""
+    signature = tuple(
+        (o.name, len(o.data.polygons), len(o.data.vertices))
+        for o in collection.all_objects if o.type == 'MESH' and o.data is not None
+    )
     cached = _MESH_STATS_CACHE.get(collection.name)
-    if cached is not None:
-        return cached
+    if cached is not None and cached[0] == signature:
+        return cached[1]
     tris = 0
     verts = 0
     for obj in collection.all_objects:
@@ -88,7 +94,7 @@ def _mesh_stats(collection):
         tris += len(mesh.loop_triangles)
         verts += len(mesh.vertices)
     stats = (tris, verts)
-    _MESH_STATS_CACHE[collection.name] = stats
+    _MESH_STATS_CACHE[collection.name] = (signature, stats)
     return stats
 
 
@@ -448,13 +454,18 @@ def clear_pending_state():
     _PENDING_STATE = None
 
 
-def _resolve_collection(library_module, filepath, default_collection, saved_name):
+def _resolve_collection(library_module, filepath, default_collection, saved_name, lost=None):
     """Re-use a previously-swapped module for this slot if it can still be found, else fall
-    back to the style's default module for that band."""
+    back to the style's default module for that band. A module that can't be found is added
+    to `lost` so Generate can warn about it."""
     if not saved_name or saved_name == default_collection.name:
         return default_collection
     swapped = library_module.ensure_collection_linked(filepath, saved_name)
-    return swapped if swapped is not None else default_collection
+    if swapped is None:
+        if lost is not None:
+            lost.add(saved_name)
+        return default_collection
+    return swapped
 
 
 def _make_instance(name, collection, location, rotation_euler, parent, target_collection, custom_props):
@@ -516,6 +527,7 @@ class PB_OT_generate_building(bpy.types.Operator):
         can_use_corners = props.use_corner_modules and props.size_x >= 2 and props.size_y >= 2
         no_corner_cells = list(_perimeter_walk_no_corners(props.size_x, props.size_y)) if can_use_corners else perimeter_cells
         missing_bands = set()
+        lost_modules = set()
         wall_by_slot = {}
 
         # The ground floor is often taller than the rest (real buildings do this a lot) - so
@@ -570,7 +582,7 @@ class PB_OT_generate_building(bpy.types.Operator):
                     saved = wall_swaps.get(slot_key)
                     saved_name = saved[0] if saved is not None and saved[1] == band else None
                     module_collection = _resolve_collection(
-                        library, filepath, corner_default_collection, saved_name,
+                        library, filepath, corner_default_collection, saved_name, lost_modules,
                     )
                     anchor = _corner_anchor(module_collection)
                     location = _corner_location(
@@ -601,7 +613,7 @@ class PB_OT_generate_building(bpy.types.Operator):
                 saved = wall_swaps.get(slot_key)
                 saved_name = saved[0] if saved is not None and saved[1] == band else None
                 module_collection = _resolve_collection(
-                    library, filepath, default_collection, saved_name,
+                    library, filepath, default_collection, saved_name, lost_modules,
                 )
                 anchor = _module_anchor(module_collection)
 
@@ -646,6 +658,7 @@ class PB_OT_generate_building(bpy.types.Operator):
                 continue  # that slot no longer exists at the new size - can't reattach it
             balcony_collection = library.ensure_collection_linked(filepath, info['collection_name'])
             if balcony_collection is None:
+                lost_modules.add(info['collection_name'])
                 continue
             balcony = bpy.data.objects.new(f"{wall_obj.name}_balcony", None)
             balcony.instance_type = 'COLLECTION'
@@ -687,7 +700,7 @@ class PB_OT_generate_building(bpy.types.Operator):
                 for i in range(props.size_x):
                     for j in range(props.size_y):
                         roof_collection = _resolve_collection(
-                            library, filepath, default_roof_collection, roof_swaps.get((i, j)),
+                            library, filepath, default_roof_collection, roof_swaps.get((i, j)), lost_modules,
                         )
                         anchor3d = _roof_anchor(roof_collection)
                         location, rotation_euler = _roof_cell_transform(
@@ -709,6 +722,13 @@ class PB_OT_generate_building(bpy.types.Operator):
             self.report(
                 {'WARNING'},
                 f"Style '{props.style}' is missing module(s) for: {', '.join(sorted(missing_bands))}",
+            )
+
+        if lost_modules:
+            self.report(
+                {'WARNING'},
+                "Not found in the library (blocks reset to the default module, balconies "
+                f"removed): {', '.join(sorted(lost_modules))}",
             )
 
         role_counts = {'wall': 0, 'balcony': 0, 'roof': 0}
