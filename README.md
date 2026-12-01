@@ -35,7 +35,7 @@ Click a block of the building. In **Edit Block**:
 - **Replace with** + **Swap Selected** replaces the selected blocks (you can select many).
 - **Swap All Matching** replaces every block that uses the same module.
 - **Fill Selected Side** replaces a whole side of the building at once.
-- **Add Balcony to Selected** adds a balcony. Balconies are never placed automatically.
+- **Add Balcony to Selected** adds a balcony. Balconies are never placed automatically. The name is only a label: this role is for any add-on piece that sits on top of a wall module (an awning, an air conditioner, a sign...).
 
 ### Repeat a building later
 
@@ -56,7 +56,7 @@ A module is one building block, for example one piece of wall. Modules live in a
 | `PB_top_<Style>` | last floor |
 | `PB_roof_<Style>` | roof tiles |
 | `PB_underground_<Style>` | extra ring below the ground floor |
-| `PB_balcony_<Style>` | balconies (added by hand) |
+| `PB_balcony_<Style>` | add-on pieces on top of a wall, called balconies for short; can be anything (added by hand) |
 | `PB_bottomcorner_<Style>`, `PB_middlecorner_<Style>` | optional corner pieces |
 
 `<Style>` is any name, such as `Brick01`. One library can hold many styles, and you choose between them in the **Style** list.
