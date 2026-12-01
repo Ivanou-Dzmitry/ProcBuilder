@@ -1,20 +1,20 @@
 :root{
-  --accent:#4a5560; --link:#2b6a9a; --ink:#1f2328; --muted:#5f6872;
-  --line:#dadde1; --bg:#ffffff; --card:#f5f6f7; --tint:#eceef0; --pill:#4a5560;
+  --accent:#5a4fc7; --link:#3a5bc7; --ink:#1f2328; --muted:#5f6872;
+  --line:#dadde1; --bg:#ffffff; --card:#f6f6fb; --tint:#eeeefa; --pill:#5a4fc7;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --ink:#e6e8ea; --muted:#a3abb3; --line:#363c43; --bg:#14171a; --card:#1c2024; --tint:#23282d; --link:#7db7e3; --pill:#6b7782; }
+  :root{ --ink:#e6e8ea; --muted:#a3abb3; --line:#363c43; --bg:#14171a; --card:#1b1d2c; --tint:#22243a; --link:#93a9ff; --pill:#6f64e0; }
 }
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Open Sans","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:var(--link)}
 img{max-width:100%;height:auto;display:block}
-.hero{background:linear-gradient(135deg,#2b2f33 0%,#4f565d 55%,#7b838a 100%);color:#fff;text-align:center;padding:56px 16px 48px}
+.hero{background:linear-gradient(135deg,#1f4fb0 0%,#4b50c8 50%,#8a4fd3 100%);color:#fff;text-align:center;padding:56px 16px 48px}
 .hero h1{margin:0 auto 12px;max-width:900px;font-size:clamp(30px,6vw,52px);line-height:1.15;font-weight:800}
-.hero p{margin:0 auto 24px;max-width:700px;font-size:clamp(16px,2.4vw,20px);color:#e3e6e9}
+.hero p{margin:0 auto 24px;max-width:700px;font-size:clamp(16px,2.4vw,20px);color:#e8e9ff}
 .btn{display:inline-block;margin:4px;padding:9px 20px;border:1px solid rgba(255,255,255,.55);border-radius:8px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:600}
 .btn:hover{background:rgba(255,255,255,.28)}
-.btn.solid{background:#fff;color:#2b2f33;border-color:#fff}
+.btn.solid{background:#fff;color:#2d2f86;border-color:#fff}
 .bar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto;padding:14px 16px}
 .bar nav{display:flex;flex-wrap:wrap;gap:2px 0;align-items:center}
 .bar nav a{margin-right:6px;text-decoration:none;white-space:nowrap}
