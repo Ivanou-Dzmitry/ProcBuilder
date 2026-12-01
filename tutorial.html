@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial</title>
+<meta name="description" content="Your first building in a few minutes.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero">
+<h1>Tutorial</h1>
+<p>Your first building in a few minutes.</p>
+
+</header>
+<div class="bar"><nav><a href="index.html">Guide</a><span class="sep">·</span><a class="here" href="tutorial.html">Tutorial</a><span class="sep">·</span><a href="preparation.html">Preparation</a><span class="sep">·</span><a href="assembly.html">Assembly</a></nav><div class="lang"><a class="on" href="tutorial.html">ENG</a> <span class="sep">|</span> <a href="ru/tutorial.html">RU</a></div></div>
+<main>
+
+<p class="lead">You need Blender 5.2 or newer. No modeling is needed to start: use the example modules.</p>
+<div class="step"><div class="num">1</div><div class="body"><h3>Install</h3><p>Download <code>procedure_building.zip</code> from the <a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest">latest release</a>. Do not unzip it. In Blender open <b>Edit &gt; Preferences &gt; Get Extensions</b>, click the arrow in the top-right corner, choose <b>Install from Disk</b> and select the zip.</p></div></div>
+<div class="step"><div class="num">2</div><div class="body"><h3>Get example modules</h3><p>On the same release page download <code>temp_modules_example.blend</code>. This is a <b>library</b>: a file with ready-made modules.</p></div></div>
+<div class="step"><div class="num">3</div><div class="body"><h3>Open the panel</h3><p>In the 3D Viewport press <kbd>N</kbd> and open the <b>ProcBuilder</b> tab.</p><figure><img src="images/overview.webp" alt="The ProcBuilder panel" loading="lazy"><figcaption>The panel and a generated building.</figcaption></figure></div></div>
+<div class="step"><div class="num">4</div><div class="body"><h3>Pick the library</h3><p>In <b>Generate</b> set <b>Library</b> to the .blend file and choose a <b>Style</b>.</p></div></div>
+<div class="step"><div class="num">5</div><div class="body"><h3>Set the size</h3><p>Set <b>Length</b>, <b>Width</b> and <b>Floors</b>. They count modules, not meters. Try 3, 3, 3.</p></div></div>
+<div class="step"><div class="num">6</div><div class="body"><h3>Press Generate</h3><p>The building appears. The panel shows the triangle count.</p></div></div>
+<div class="step"><div class="num">7</div><div class="body"><h3>Swap a block</h3><p>Click a block. In <b>Edit Block</b> choose another style in <b>Replace with</b> and press <b>Swap Selected</b>.</p></div></div>
+<div class="note">Next: <a href="preparation.html">prepare your own modules</a> and learn the <a href="assembly.html">assembly options</a>.</div>
+</main>
+<footer>ProcBuilder is free and open source under GPL v3 or later. Blender 5.2+.</footer>
+</body>
+</html>

@@ -67,7 +67,7 @@ Looking for modules to start from? [ModuleModo](https://github.com/Ivanou-Dzmitr
 
 ## Manuals
 
-Full step-by-step guides with every button and rule:
+Quick tutorials for beginners are on the [website](https://ivanou-dzmitry.github.io/ProcBuilder/). Full step-by-step guides with every button and rule:
 
 - [English manual](ProcBuilding_manual_en.md)
 - [Русское руководство](ProcBuilding_manual_ru.md)

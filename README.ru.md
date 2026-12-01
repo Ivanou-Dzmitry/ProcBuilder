@@ -67,7 +67,7 @@ ProcBuilder — бесплатный аддон для Blender, который *
 
 ## Руководства
 
-Подробные пошаговые описания каждой кнопки и правила:
+Короткие туториалы для новичков — на [сайте](https://ivanou-dzmitry.github.io/ProcBuilder/ru/index.html). Подробные пошаговые описания каждой кнопки и правила:
 
 - [Русское руководство](ProcBuilding_manual_ru.md)
 - [English manual](ProcBuilding_manual_en.md)

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparation</title>
+<meta name="description" content="Make your own modules and put them in a library.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero">
+<h1>Preparation</h1>
+<p>Make your own modules and put them in a library.</p>
+
+</header>
+<div class="bar"><nav><a href="index.html">Guide</a><span class="sep">·</span><a href="tutorial.html">Tutorial</a><span class="sep">·</span><a class="here" href="preparation.html">Preparation</a><span class="sep">·</span><a href="assembly.html">Assembly</a></nav><div class="lang"><a class="on" href="preparation.html">ENG</a> <span class="sep">|</span> <a href="ru/preparation.html">RU</a></div></div>
+<main>
+
+<p class="lead">A module is one piece of a building, for example a piece of wall. Model it once, ProcBuilder repeats it.</p>
+<div class="grid">
+<div class="card"><h3>Size</h3><p>3 x 3 m by default (changeable in Generate).</p></div>
+<div class="card"><h3>Front</h3><p>The outer side looks along <b>+Y</b>.</p></div>
+<div class="card"><h3>Origin</h3><p>On the wall plane, at the bottom, in the middle of the width.</p></div>
+</div>
+<div class="step"><div class="num">1</div><div class="body"><h3>Model one module</h3><p>Make a piece of wall following the three rules above. Parts that stick out, like a sill, may go toward +Y.</p></div></div>
+<div class="step"><div class="num">2</div><div class="body"><h3>Name it</h3><p>Select all objects of the module. Open <b>Prepare Module (for library)</b>, choose a <b>Role</b> (for example Bottom), type a <b>Style</b> (for example <code>Brick01</code>) and press <b>Set Module Name</b>. You get a collection <code>PB_bottom_Brick01</code>. The add-on looks only at this name.</p></div></div>
+<div class="step"><div class="num">3</div><div class="body"><h3>Make the other roles</h3><p>Only <b>bottom</b> is required.</p>
+<table><tr><th>Role</th><th>What it is</th></tr>
+<tr><td><code>bottom</code></td><td>Ground floor. Required.</td></tr>
+<tr><td><code>middle</code></td><td>Floors in between. Missing: bottom is used.</td></tr>
+<tr><td><code>top</code></td><td>Last floor. Missing: bottom is used.</td></tr>
+<tr><td><code>roof</code></td><td>Roof tile. Model it like a wall, standing up, front to +Y.</td></tr>
+<tr><td><code>underground</code></td><td>Extra row under the ground floor.</td></tr>
+<tr><td><code>balcony</code></td><td>Balcony. Added by hand.</td></tr>
+</table></div></div>
+<div class="step"><div class="num">4</div><div class="body"><h3>Save the library</h3><p>Keep all collections in one .blend file and save it. This is your <b>library</b>. In any scene put it in the <b>Library</b> field. Many styles can live in one library.</p></div></div>
+<div class="step"><div class="num">5</div><div class="body"><h3>Several versions of a part (optional)</h3><p>For a plain wall, a wall with a window and a wall with a door make a separate module each. Use <b>Variant</b> in Prepare Module (for example Window): you get <code>PB_bottom_t01_Win</code>, a separate style you can swap to. Never put variants into one collection.</p></div></div>
+<div class="step"><div class="num">6</div><div class="body"><h3>Corner piece (optional)</h3><p>By default two walls meet at each corner. For the bottom and middle floors you can add one L-shaped piece, made for the <b>north-west</b> corner: one wall panel from the origin along <b>+X</b>, and the same panel turned 90 degrees from the origin along <b>-Y</b>. The origin is the outer corner point, on the ground. Name it with Role <b>Bottom Corner</b> or <b>Middle Corner</b>, then switch on <b>Use Corner Modules</b> in Generate.</p></div></div>
+<div class="note">Check: generate a small building, for example 3 x 3 x 2, and look at the seams. Details: <a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/blob/master/ProcBuilding_manual_en.md">full manual</a>.</div>
+</main>
+<footer>ProcBuilder is free and open source under GPL v3 or later. Blender 5.2+.</footer>
+</body>
+</html>

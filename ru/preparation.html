@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подготовка</title>
+<meta name="description" content="Как сделать свои модули и собрать библиотеку.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="hero">
+<h1>Подготовка</h1>
+<p>Как сделать свои модули и собрать библиотеку.</p>
+
+</header>
+<div class="bar"><nav><a href="index.html">Руководство</a><span class="sep">·</span><a href="tutorial.html">Туториал</a><span class="sep">·</span><a class="here" href="preparation.html">Подготовка</a><span class="sep">·</span><a href="assembly.html">Сборка</a></nav><div class="lang"><a href="../preparation.html">ENG</a> <span class="sep">|</span> <a class="on" href="preparation.html">RU</a></div></div>
+<main>
+
+<p class="lead">Модуль — один кусок здания, например кусок стены. Вы моделируете его один раз, ProcBuilder повторяет.</p>
+<div class="grid">
+<div class="card"><h3>Размер</h3><p>По умолчанию 3 x 3 м (меняется в Generate).</p></div>
+<div class="card"><h3>Лицо</h3><p>Внешняя сторона смотрит вдоль <b>+Y</b>.</p></div>
+<div class="card"><h3>Origin</h3><p>На плоскости стены, внизу, посередине по ширине.</p></div>
+</div>
+<div class="step"><div class="num">1</div><div class="body"><h3>Смоделируйте один модуль</h3><p>Сделайте кусок стены по трём правилам выше. Выступающие детали, например подоконник, могут торчать в сторону +Y.</p></div></div>
+<div class="step"><div class="num">2</div><div class="body"><h3>Назовите его</h3><p>Выделите все объекты модуля. Откройте <b>Prepare Module (for library)</b>, выберите <b>Role</b> (например Bottom), впишите <b>Style</b> (например <code>Brick01</code>) и нажмите <b>Set Module Name</b>. Получится коллекция <code>PB_bottom_Brick01</code>. Аддон смотрит только на это имя.</p></div></div>
+<div class="step"><div class="num">3</div><div class="body"><h3>Сделайте остальные роли</h3><p>Обязателен только <b>bottom</b>.</p>
+<table><tr><th>Роль</th><th>Что это</th></tr>
+<tr><td><code>bottom</code></td><td>Нижний этаж. Обязательна.</td></tr>
+<tr><td><code>middle</code></td><td>Промежуточные этажи. Нет: берётся bottom.</td></tr>
+<tr><td><code>top</code></td><td>Последний этаж. Нет: берётся bottom.</td></tr>
+<tr><td><code>roof</code></td><td>Плитка крыши. Моделируйте как стену: стоя, лицом в +Y.</td></tr>
+<tr><td><code>underground</code></td><td>Дополнительный ряд под нижним этажом.</td></tr>
+<tr><td><code>balcony</code></td><td>Балкон. Добавляется вручную.</td></tr>
+</table></div></div>
+<div class="step"><div class="num">4</div><div class="body"><h3>Сохраните библиотеку</h3><p>Держите все коллекции в одном .blend-файле и сохраните его. Это ваша <b>библиотека</b>. В любой сцене укажите её в поле <b>Library</b>. В одной библиотеке может быть много стилей.</p></div></div>
+<div class="step"><div class="num">5</div><div class="body"><h3>Несколько версий части (по желанию)</h3><p>Для простой стены, стены с окном и стены с дверью сделайте по отдельному модулю. Используйте <b>Variant</b> в Prepare Module (например Window): получится <code>PB_bottom_t01_Win</code>, отдельный стиль, на который можно заменить. Не кладите варианты в одну коллекцию.</p></div></div>
+<div class="step"><div class="num">6</div><div class="body"><h3>Угловая деталь (по желанию)</h3><p>По умолчанию в каждом углу сходятся две стены. Для нижнего и средних этажей можно добавить одну L-образную деталь, сделанную для <b>северо-западного</b> угла: одна стеновая панель от origin вдоль <b>+X</b> и такая же панель, повёрнутая на 90 градусов, от origin вдоль <b>-Y</b>. Origin — внешняя угловая точка, на земле. Назовите её с ролью <b>Bottom Corner</b> или <b>Middle Corner</b> и включите <b>Use Corner Modules</b> в Generate.</p></div></div>
+<div class="note">Проверьте: соберите маленькое здание, например 3 x 3 x 2, и посмотрите на стыки. Подробности в <a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/blob/master/ProcBuilding_manual_ru.md">полном руководстве</a>.</div>
+</main>
+<footer>ProcBuilder бесплатный, с открытым кодом, лицензия GPL v3 или новее. Blender 5.2+.</footer>
+</body>
+</html>

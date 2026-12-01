@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Туториал</title>
+<meta name="description" content="Первое здание за несколько минут.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="hero">
+<h1>Туториал</h1>
+<p>Первое здание за несколько минут.</p>
+
+</header>
+<div class="bar"><nav><a href="index.html">Руководство</a><span class="sep">·</span><a class="here" href="tutorial.html">Туториал</a><span class="sep">·</span><a href="preparation.html">Подготовка</a><span class="sep">·</span><a href="assembly.html">Сборка</a></nav><div class="lang"><a href="../tutorial.html">ENG</a> <span class="sep">|</span> <a class="on" href="tutorial.html">RU</a></div></div>
+<main>
+
+<p class="lead">Нужен Blender 5.2 или новее. Моделить для старта ничего не надо: возьмите пример модулей.</p>
+<div class="step"><div class="num">1</div><div class="body"><h3>Установка</h3><p>Скачайте <code>procedure_building.zip</code> из <a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest">последнего релиза</a>. Архив не распаковывайте. В Blender откройте <b>Edit &gt; Preferences &gt; Get Extensions</b>, нажмите стрелку в правом верхнем углу, выберите <b>Install from Disk</b> и укажите zip.</p></div></div>
+<div class="step"><div class="num">2</div><div class="body"><h3>Возьмите пример модулей</h3><p>На странице того же релиза скачайте <code>temp_modules_example.blend</code>. Это <b>библиотека</b>: файл с готовыми модулями.</p></div></div>
+<div class="step"><div class="num">3</div><div class="body"><h3>Откройте панель</h3><p>В 3D-вьюпорте нажмите <kbd>N</kbd> и откройте вкладку <b>ProcBuilder</b>.</p><figure><img src="../images/overview.webp" alt="Панель ProcBuilder" loading="lazy"><figcaption>Панель и собранное здание.</figcaption></figure></div></div>
+<div class="step"><div class="num">4</div><div class="body"><h3>Выберите библиотеку</h3><p>В <b>Generate</b> укажите в <b>Library</b> .blend-файл и выберите <b>Style</b>.</p></div></div>
+<div class="step"><div class="num">5</div><div class="body"><h3>Задайте размер</h3><p>Задайте <b>Length</b>, <b>Width</b> и <b>Floors</b>. Это модули, а не метры. Попробуйте 3, 3, 3.</p></div></div>
+<div class="step"><div class="num">6</div><div class="body"><h3>Нажмите Generate</h3><p>Появится здание. Панель покажет число треугольников.</p></div></div>
+<div class="step"><div class="num">7</div><div class="body"><h3>Замените блок</h3><p>Кликните по блоку. В <b>Edit Block</b> выберите другой стиль в <b>Replace with</b> и нажмите <b>Swap Selected</b>.</p></div></div>
+<div class="note">Дальше: <a href="preparation.html">подготовьте свои модули</a> и изучите <a href="assembly.html">параметры сборки</a>.</div>
+</main>
+<footer>ProcBuilder бесплатный, с открытым кодом, лицензия GPL v3 или новее. Blender 5.2+.</footer>
+</body>
+</html>
