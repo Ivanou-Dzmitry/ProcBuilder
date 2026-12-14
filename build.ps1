@@ -14,7 +14,7 @@ if (Test-Path $tempDir) { Remove-Item $tempDir -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
 
 foreach ($f in $files) {
-    Copy-Item (Join-Path $root $f) (Join-Path $tempDir $f)
+    Copy-Item (Join-Path $root "procedure_building\$f") (Join-Path $tempDir $f)
 }
 
 Compress-Archive -Path (Join-Path $tempDir "*") -DestinationPath $zipPath

@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-![ProcBuilder: a generated building and the add-on panel](images/overview.webp)
+![ProcBuilder: a generated building and the add-on panel](docs/images/overview.webp)
 
 ProcBuilder is a free Blender add-on for **quickly assembling buildings from ready-made modules**. You pick a set of modules (walls, roof, balconies...), enter the size, press one button, and a whole building appears. Then you can swap any part by hand to get the look you want.
 
@@ -67,14 +67,14 @@ Looking for modules to start from? [ModuleModo](https://github.com/Ivanou-Dzmitr
 
 ## If you change the library later
 
-Modules are linked from the library file. Edited a module while Blender is open? Reload the library (Outliner > Blender File > Libraries > Reload) or reopen the file, then press **Regenerate**. Deleted or renamed a module the building uses? After reopening, that block is empty until you press **Regenerate**, which resets it to the default module, removes balconies that used it and lists the missing names in a warning. Presets fall back the same way. Details: [manual](ProcBuilding_manual_en.md).
+Modules are linked from the library file. Edited a module while Blender is open? Reload the library (Outliner > Blender File > Libraries > Reload) or reopen the file, then press **Regenerate**. Deleted or renamed a module the building uses? After reopening, that block is empty until you press **Regenerate**, which resets it to the default module, removes balconies that used it and lists the missing names in a warning. Presets fall back the same way. Details: [manual](docs/ProcBuilding_manual_en.md).
 
 ## Manuals
 
 Quick tutorials for beginners are on the [website](https://ivanou-dzmitry.github.io/ProcBuilder/). Full step-by-step guides with every button and rule:
 
-- [English manual](ProcBuilding_manual_en.md)
-- [Русское руководство](ProcBuilding_manual_ru.md)
+- [English manual](docs/ProcBuilding_manual_en.md)
+- [Русское руководство](docs/ProcBuilding_manual_ru.md)
 
 ## Limits
 
