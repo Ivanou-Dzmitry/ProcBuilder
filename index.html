@@ -4,40 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProcBuilder</title>
-<meta name="description" content="Free Blender add-on that assembles buildings from ready-made modules. Fast prototyping for games.">
+<meta name="description" content="A simple guide: set up, build a house, presets, export.">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="hero">
 <h1>ProcBuilder</h1>
-<p>Free Blender add-on that assembles buildings from ready-made modules. Fast prototyping for games.</p>
-<a class="btn solid" href="https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest">Download</a><a class="btn" href="https://github.com/Ivanou-Dzmitry/ProcBuilder">View on GitHub</a>
+<p>A simple guide: set up, build a house, presets, export.</p>
+<a class="btn solid" href="https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest">Download</a><a class="btn" href="https://github.com/Ivanou-Dzmitry/ProcBuilder">GitHub</a>
 </header>
-<div class="bar"><nav><a class="here" href="index.html">Guide</a><span class="sep">·</span><a href="tutorial.html">Tutorial</a><span class="sep">·</span><a href="preparation.html">Preparation</a><span class="sep">·</span><a href="assembly.html">Assembly</a><span class="sep">·</span><a href="byhand.html">By hand</a></nav><div class="lang"><a class="on" href="index.html">ENG</a> <span class="sep">|</span> <a href="ru/index.html">RU</a></div></div>
+<div class="bar"><nav><a class="here" href="index.html">Guide</a><span class="sep">·</span><a href="preparation.html">Preparation</a><span class="sep">·</span><a href="assembly.html">Assembly</a><span class="sep">·</span><a href="byhand.html">By hand</a></nav><div class="lang"><a class="on" href="index.html">ENG</a> <span class="sep">|</span> <a href="ru/index.html">RU</a></div></div>
 <main>
 
-<p class="lead">Pick a set of modules, enter the size, press one button, and a whole building appears. Then swap any part by hand.</p>
-<figure><img src="images/overview.webp" alt="A generated building and the ProcBuilder panel" loading="lazy"><figcaption>A generated building and the add-on panel.</figcaption></figure>
-<div class="cta"><a href="tutorial.html">Start with the Tutorial</a><a class="alt" href="preparation.html">Prepare your modules</a></div>
+<p class="lead">Everything a beginner needs on one page: from install to FBX.</p>
+<div class="flow"><div class="box"><b>Modules</b><span>building blocks</span></div><div class="arrow">&#8594;</div><div class="box"><b>Library</b><span>.blend file</span></div><div class="arrow">&#8594;</div><div class="box"><b>Generate</b><span>build the house</span></div><div class="arrow">&#8594;</div><div class="box"><b>Tweak</b><span>swap blocks</span></div><div class="arrow">&#8594;</div><div class="box"><b>FBX</b><span>to the engine</span></div></div>
 
-<h2>What you get</h2>
+<h2>4 key words</h2>
 <div class="grid">
-<div class="card"><h3>One button</h3><p>Set Length, Width and Floors, press Generate. Walls, an optional flat roof, an optional underground row.</p></div>
-<div class="card"><h3>Change by hand</h3><p>Swap any block or a whole side for another module. Add balconies or any other add-on pieces where you want them.</p></div>
-<div class="card"><h3>Libraries and presets</h3><p>Keep many styles in a library and reuse it. Save a building as a preset and rebuild it later.</p></div>
-<div class="card"><h3>Light geometry</h3><p>A triangle counter and one-click FBX export. Made for games and prototyping.</p></div>
+<div class="card"><h3>Module</h3><p>One piece of a house: a wall, a window, a roof tile.</p></div>
+<div class="card"><h3>Library</h3><p>A separate <code>.blend</code> file that holds all the modules.</p></div>
+<div class="card"><h3>Style</h3><p>A set of modules with one look, for example <code>Brick01</code>.</p></div>
+<div class="card"><h3>Role</h3><p>Where a module goes: ground floor, middle floors, top, roof.</p></div>
 </div>
-<div class="note">Buildings are rectangles with a flat roof. For another shape, finish the model by hand.</div>
 
-<h2>Documentation</h2>
+<h2>1. Install</h2>
+<ol>
+<li>Download <code>procedure_building.zip</code> from the <a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest">latest release</a>. Do not unzip it.</li>
+<li>Blender 5.2+: <b>Edit &gt; Preferences &gt; Get Extensions</b>, arrow in the top right, <b>Install from Disk</b>.</li>
+<li>In the 3D Viewport press <kbd>N</kbd> and open the <b>ProcBuilder</b> tab.</li>
+</ol>
+<div class="note">To try it you do not need your own modules: download <code>temp_modules_example.blend</code> from the same release and go to step 3.</div>
+
+<h2>2. Set up: your own modules</h2>
+<p>The rules are simple:</p>
+<figure><svg viewBox="0 0 420 270" role="img" aria-label="A 3 by 3 meter wall module with its origin at the bottom center" style="width:100%;max-width:420px;color:var(--ink)"><rect x="120" y="30" width="180" height="180" fill="#3b78c9"/><rect x="175" y="80" width="70" height="80" fill="#cfe0f7" stroke="#ffffff" stroke-width="3"/><circle cx="210" cy="210" r="7" fill="#e5484d" stroke="#ffffff" stroke-width="2"/><text x="210" y="234" text-anchor="middle" font-size="14" fill="#e5484d" font-weight="700">origin: bottom center</text><path d="M120 250 H300 M120 244 v12 M300 244 v12" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="210" y="266" text-anchor="middle" font-size="13" fill="currentColor">3 m</text><path d="M96 30 V210 M90 30 h12 M90 210 h12" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="86" y="124" text-anchor="end" font-size="13" fill="currentColor">3 m</text><text x="210" y="20" text-anchor="middle" font-size="14" fill="currentColor">the front looks along +Y</text></svg><figcaption>Size 3 × 3 m. The origin (object point) is at the bottom center, on the wall plane.</figcaption></figure>
+<ol>
+<li>Model a piece of wall and select it.</li>
+<li>Open <b>Prepare Module (for library)</b>, choose a <b>Role</b>, type a <b>Style</b>.</li>
+<li>Press <b>Set Module Name</b>. You get a collection like <code>PB_bottom_Brick01</code>.</li>
+<li>Repeat for other roles and save the file. This is your library.</li>
+</ol>
+<figure><svg viewBox="0 0 520 232" role="img" aria-label="Roles on a building (side view). Every row is made of modules; the balcony (or any other add-on piece) is added by hand." style="width:100%;max-width:520px;color:var(--ink)"><rect x="142" y="24" width="226" height="12" fill="#7b8794"/><rect x="150.0" y="36" width="70.0" height="40" fill="#d9822b" stroke="#ffffff" stroke-width="2"/><rect x="220.0" y="36" width="70.0" height="40" fill="#d9822b" stroke="#ffffff" stroke-width="2"/><rect x="290.0" y="36" width="70.0" height="40" fill="#d9822b" stroke="#ffffff" stroke-width="2"/><rect x="150.0" y="76" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="220.0" y="76" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="290.0" y="76" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="150.0" y="116" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="220.0" y="116" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="290.0" y="116" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="150.0" y="156" width="70.0" height="40" fill="#3b78c9" stroke="#ffffff" stroke-width="2"/><rect x="220.0" y="156" width="70.0" height="40" fill="#3b78c9" stroke="#ffffff" stroke-width="2"/><rect x="290.0" y="156" width="70.0" height="40" fill="#3b78c9" stroke="#ffffff" stroke-width="2"/><rect x="150.0" y="196" width="70.0" height="22" fill="#8a6a4a" stroke="#ffffff" stroke-width="2"/><rect x="220.0" y="196" width="70.0" height="22" fill="#8a6a4a" stroke="#ffffff" stroke-width="2"/><rect x="290.0" y="196" width="70.0" height="22" fill="#8a6a4a" stroke="#ffffff" stroke-width="2"/><rect x="360" y="146" width="40" height="7" fill="#8e5bd0"/><path d="M362 146 v-16 M398 146 v-16 M360 130 h40" stroke="#8e5bd0" stroke-width="2" fill="none"/><path d="M60 196 H450" stroke="currentColor" stroke-width="2"/><text x="134" y="35" text-anchor="end" font-size="14" fill="currentColor">roof</text><text x="134" y="61" text-anchor="end" font-size="14" fill="currentColor">top</text><text x="134" y="101" text-anchor="end" font-size="14" fill="currentColor">middle</text><text x="134" y="141" text-anchor="end" font-size="14" fill="currentColor">middle</text><text x="134" y="181" text-anchor="end" font-size="14" fill="currentColor">bottom</text><text x="134" y="216" text-anchor="end" font-size="14" fill="currentColor">underground</text><text x="408" y="150" font-size="14" fill="#8e5bd0" font-weight="700">balcony</text></svg><figcaption>Roles on a building (side view). Every row is made of modules; the balcony (or any other add-on piece) is added by hand.</figcaption></figure>
+<p>Only the <b>bottom</b> role is required. No <code>middle</code> or <code>top</code>: <code>bottom</code> is used instead.</p>
+<div class="note warn"><b>Changed the library?</b> Reload it (Outliner &gt; Blender File &gt; Libraries &gt; Reload) or reopen the file, then press <b>Regenerate</b>. <a href="preparation.html">More</a></div>
+
+<h2>3. Build a house</h2>
+<p>Everything is in the <b>Generate</b> section:</p>
+<ol>
+<li><b>Library</b> is your library file, <b>Style</b> is the style.</li>
+<li><b>Length</b>, <b>Width</b>, <b>Floors</b> are sizes <u>in modules</u>, not meters.</li>
+<li>Optional: <b>Add Roof</b> and <b>Add Underground Row</b>.</li>
+<li>Press <b>Generate</b>. After changing numbers press <b>Regenerate</b>.</li>
+</ol>
+<h3>Change by hand</h3>
+<p>Click a block and choose a style in <b>Replace with</b>:</p>
+<table>
+<tr><th>Button</th><th>What it changes</th></tr>
+<tr><td><b>Swap Selected</b></td><td>The selected blocks</td></tr>
+<tr><td><b>Swap All Matching</b></td><td>Every block like them</td></tr>
+<tr><td><b>Fill Selected Side</b></td><td>A whole side of the house</td></tr>
+<tr><td><b>Add Balcony to Selected</b></td><td>Adds a balcony or another part on top of a wall</td></tr>
+</table>
+<p>Your manual changes stay after Regenerate if the block still exists.</p>
+
+<h2>4. Presets: build it again</h2>
 <ul>
-<li><a href="tutorial.html">Tutorial</a>: install and build your first building.</li>
-<li><a href="preparation.html">Preparation</a>: make and name your own modules.</li>
-<li><a href="assembly.html">Assembly</a>: settings, swapping, presets, export.</li>
-<li><a href="byhand.html">By hand</a>: the same house without the add-on, and what automation gives you.</li>
-<li><a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/blob/master/ProcBuilding_manual_en.md">Full manual</a> (<a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/blob/master/ProcBuilding_manual_ru.md">in Russian</a>).</li>
+<li><b>Save Preset</b> saves the settings and your changes. The name comes from the house: <code>Brick01_3x4x5_v001.json</code>.</li>
+<li><b>Load Preset</b>: pick a file in the list to rebuild the same house. The current house is replaced.</li>
+<li><b>Open Preset Folder</b> opens the folder. You can set your own in <b>Folder</b>.</li>
 </ul>
-<p>Related: <a href="https://github.com/Ivanou-Dzmitry/ModuleModo">ModuleModo</a> (procedural wall modules), <a href="https://github.com/Ivanou-Dzmitry/construction-builder">ConstructionBuilder</a> (building frames).</p>
+
+<h2>5. Export to a game</h2>
+<ol>
+<li>Open <b>Export</b>, set <b>Name</b> and <b>Folder</b> (empty means next to your <code>.blend</code>).</li>
+<li>Press <b>Export FBX</b>.</li>
+</ol>
+<p>You get one mesh with welded seams and its origin on the ground. Old files are not overwritten (<code>_v001</code>, <code>_v002</code>...). The house in the scene stays editable.</p>
+<div class="note">Houses are rectangles with a flat roof. Finish any other shape by hand. All details are in the <a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/blob/master/ProcBuilding_manual_en.md">full manual</a>.</div>
+
 </main>
 <footer>ProcBuilder is free and open source under GPL v3 or later. Blender 5.2+.</footer>
 </body>

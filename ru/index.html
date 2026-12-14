@@ -4,40 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProcBuilder</title>
-<meta name="description" content="Бесплатный аддон для Blender: собирает здания из готовых модулей. Быстрое прототипирование для игр.">
+<meta name="description" content="Простая инструкция: настройка, сборка дома, пресеты, экспорт.">
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
 <header class="hero">
 <h1>ProcBuilder</h1>
-<p>Бесплатный аддон для Blender: собирает здания из готовых модулей. Быстрое прототипирование для игр.</p>
-<a class="btn solid" href="https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest">Скачать</a><a class="btn" href="https://github.com/Ivanou-Dzmitry/ProcBuilder">Открыть на GitHub</a>
+<p>Простая инструкция: настройка, сборка дома, пресеты, экспорт.</p>
+<a class="btn solid" href="https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest">Скачать</a><a class="btn" href="https://github.com/Ivanou-Dzmitry/ProcBuilder">GitHub</a>
 </header>
-<div class="bar"><nav><a class="here" href="index.html">Руководство</a><span class="sep">·</span><a href="tutorial.html">Туториал</a><span class="sep">·</span><a href="preparation.html">Подготовка</a><span class="sep">·</span><a href="assembly.html">Сборка</a><span class="sep">·</span><a href="byhand.html">Вручную</a></nav><div class="lang"><a href="../index.html">ENG</a> <span class="sep">|</span> <a class="on" href="index.html">RU</a></div></div>
+<div class="bar"><nav><a class="here" href="index.html">Инструкция</a><span class="sep">·</span><a href="preparation.html">Подготовка</a><span class="sep">·</span><a href="assembly.html">Сборка</a><span class="sep">·</span><a href="byhand.html">Вручную</a></nav><div class="lang"><a href="../index.html">ENG</a> <span class="sep">|</span> <a class="on" href="index.html">RU</a></div></div>
 <main>
 
-<p class="lead">Выберите набор модулей, задайте размеры, нажмите одну кнопку, и перед вами целое здание. Потом любую часть можно заменить вручную.</p>
-<figure><img src="../images/overview.webp" alt="Собранное здание и панель ProcBuilder" loading="lazy"><figcaption>Собранное здание и панель аддона.</figcaption></figure>
-<div class="cta"><a href="tutorial.html">Начать с туториала</a><a class="alt" href="preparation.html">Подготовить модули</a></div>
+<p class="lead">Всё, что нужно новичку, на одной странице: от установки до FBX.</p>
+<div class="flow"><div class="box"><b>Модули</b><span>кубики дома</span></div><div class="arrow">&#8594;</div><div class="box"><b>Библиотека</b><span>файл .blend</span></div><div class="arrow">&#8594;</div><div class="box"><b>Generate</b><span>сборка дома</span></div><div class="arrow">&#8594;</div><div class="box"><b>Правки</b><span>замена блоков</span></div><div class="arrow">&#8594;</div><div class="box"><b>FBX</b><span>в движок</span></div></div>
 
-<h2>Что внутри</h2>
+<h2>4 главных слова</h2>
 <div class="grid">
-<div class="card"><h3>Одна кнопка</h3><p>Задайте Length, Width и Floors, нажмите Generate. Стены, плоская крыша и подземный ряд по желанию.</p></div>
-<div class="card"><h3>Правки вручную</h3><p>Замените любой блок или целую сторону другим модулем. Добавляйте балконы и любые другие дополнительные детали там, где нужно.</p></div>
-<div class="card"><h3>Библиотеки и пресеты</h3><p>Много стилей в одной библиотеке, используйте её снова. Сохраните здание пресетом и пересоберите позже.</p></div>
-<div class="card"><h3>Лёгкая геометрия</h3><p>Счётчик треугольников и экспорт в FBX одной кнопкой. Сделано для игр и прототипов.</p></div>
+<div class="card"><h3>Модуль</h3><p>Один кусок дома: стена, окно, плитка крыши.</p></div>
+<div class="card"><h3>Библиотека</h3><p>Отдельный <code>.blend</code>-файл, где лежат все модули.</p></div>
+<div class="card"><h3>Стиль</h3><p>Набор модулей одного вида, например <code>Brick01</code>.</p></div>
+<div class="card"><h3>Роль</h3><p>Где модуль стоит: низ, средние этажи, верх, крыша.</p></div>
 </div>
-<div class="note">Здания прямоугольные, с плоской крышей. Другая форма — доработайте модель вручную.</div>
 
-<h2>Документация</h2>
+<h2>1. Установка</h2>
+<ol>
+<li>Скачайте <code>procedure_building.zip</code> из <a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest">последнего релиза</a>. Не распаковывайте.</li>
+<li>Blender 5.2+: <b>Edit &gt; Preferences &gt; Get Extensions</b>, стрелка справа вверху, <b>Install from Disk</b>.</li>
+<li>В 3D-вьюпорте нажмите <kbd>N</kbd> и откройте вкладку <b>ProcBuilder</b>.</li>
+</ol>
+<div class="note">Для пробы модули делать не нужно: скачайте <code>temp_modules_example.blend</code> из того же релиза и переходите к шагу 3.</div>
+
+<h2>2. Настройка: свои модули</h2>
+<p>Правила простые:</p>
+<figure><svg viewBox="0 0 420 270" role="img" aria-label="Модуль стены 3 на 3 метра, origin внизу по центру" style="width:100%;max-width:420px;color:var(--ink)"><rect x="120" y="30" width="180" height="180" fill="#3b78c9"/><rect x="175" y="80" width="70" height="80" fill="#cfe0f7" stroke="#ffffff" stroke-width="3"/><circle cx="210" cy="210" r="7" fill="#e5484d" stroke="#ffffff" stroke-width="2"/><text x="210" y="234" text-anchor="middle" font-size="14" fill="#e5484d" font-weight="700">origin: низ, центр</text><path d="M120 250 H300 M120 244 v12 M300 244 v12" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="210" y="266" text-anchor="middle" font-size="13" fill="currentColor">3 м</text><path d="M96 30 V210 M90 30 h12 M90 210 h12" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="86" y="124" text-anchor="end" font-size="13" fill="currentColor">3 м</text><text x="210" y="20" text-anchor="middle" font-size="14" fill="currentColor">лицо модуля смотрит в +Y</text></svg><figcaption>Размер 3 × 3 м. Origin (точка объекта) — внизу по центру, на плоскости стены.</figcaption></figure>
+<ol>
+<li>Смоделируйте кусок стены и выделите его.</li>
+<li>Откройте <b>Prepare Module (for library)</b>, выберите <b>Role</b>, впишите <b>Style</b>.</li>
+<li>Нажмите <b>Set Module Name</b>. Получится коллекция вида <code>PB_bottom_Brick01</code>.</li>
+<li>Повторите для других ролей и сохраните файл. Это и есть библиотека.</li>
+</ol>
+<figure><svg viewBox="0 0 520 232" role="img" aria-label="Роли на здании (вид сбоку). Каждый ряд состоит из модулей, балкон (или любая другая дополнительная деталь) добавляется вручную." style="width:100%;max-width:520px;color:var(--ink)"><rect x="142" y="24" width="226" height="12" fill="#7b8794"/><rect x="150.0" y="36" width="70.0" height="40" fill="#d9822b" stroke="#ffffff" stroke-width="2"/><rect x="220.0" y="36" width="70.0" height="40" fill="#d9822b" stroke="#ffffff" stroke-width="2"/><rect x="290.0" y="36" width="70.0" height="40" fill="#d9822b" stroke="#ffffff" stroke-width="2"/><rect x="150.0" y="76" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="220.0" y="76" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="290.0" y="76" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="150.0" y="116" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="220.0" y="116" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="290.0" y="116" width="70.0" height="40" fill="#3f9c6b" stroke="#ffffff" stroke-width="2"/><rect x="150.0" y="156" width="70.0" height="40" fill="#3b78c9" stroke="#ffffff" stroke-width="2"/><rect x="220.0" y="156" width="70.0" height="40" fill="#3b78c9" stroke="#ffffff" stroke-width="2"/><rect x="290.0" y="156" width="70.0" height="40" fill="#3b78c9" stroke="#ffffff" stroke-width="2"/><rect x="150.0" y="196" width="70.0" height="22" fill="#8a6a4a" stroke="#ffffff" stroke-width="2"/><rect x="220.0" y="196" width="70.0" height="22" fill="#8a6a4a" stroke="#ffffff" stroke-width="2"/><rect x="290.0" y="196" width="70.0" height="22" fill="#8a6a4a" stroke="#ffffff" stroke-width="2"/><rect x="360" y="146" width="40" height="7" fill="#8e5bd0"/><path d="M362 146 v-16 M398 146 v-16 M360 130 h40" stroke="#8e5bd0" stroke-width="2" fill="none"/><path d="M60 196 H450" stroke="currentColor" stroke-width="2"/><text x="134" y="35" text-anchor="end" font-size="14" fill="currentColor">roof</text><text x="134" y="61" text-anchor="end" font-size="14" fill="currentColor">top</text><text x="134" y="101" text-anchor="end" font-size="14" fill="currentColor">middle</text><text x="134" y="141" text-anchor="end" font-size="14" fill="currentColor">middle</text><text x="134" y="181" text-anchor="end" font-size="14" fill="currentColor">bottom</text><text x="134" y="216" text-anchor="end" font-size="14" fill="currentColor">underground</text><text x="408" y="150" font-size="14" fill="#8e5bd0" font-weight="700">balcony</text></svg><figcaption>Роли на здании (вид сбоку). Каждый ряд состоит из модулей, балкон (или любая другая дополнительная деталь) добавляется вручную.</figcaption></figure>
+<p>Обязательна только роль <b>bottom</b>. Нет <code>middle</code> или <code>top</code> — вместо них берётся <code>bottom</code>.</p>
+<div class="note warn"><b>Изменили библиотеку?</b> Перезагрузите её (Outliner &gt; Blender File &gt; Libraries &gt; Reload) или откройте файл заново и нажмите <b>Regenerate</b>. <a href="preparation.html">Подробнее</a></div>
+
+<h2>3. Сборка дома</h2>
+<p>Всё в секции <b>Generate</b>:</p>
+<ol>
+<li><b>Library</b> — файл библиотеки, <b>Style</b> — стиль.</li>
+<li><b>Length</b>, <b>Width</b>, <b>Floors</b> — размер <u>в модулях</u>, не в метрах.</li>
+<li>По желанию <b>Add Roof</b> (крыша) и <b>Add Underground Row</b> (ряд под землёй).</li>
+<li>Нажмите <b>Generate</b>. Поменяли числа — нажмите <b>Regenerate</b>.</li>
+</ol>
+<h3>Поправить руками</h3>
+<p>Кликните по блоку, выберите стиль в <b>Replace with</b>:</p>
+<table>
+<tr><th>Кнопка</th><th>Что меняет</th></tr>
+<tr><td><b>Swap Selected</b></td><td>Выделенные блоки</td></tr>
+<tr><td><b>Swap All Matching</b></td><td>Все такие же блоки</td></tr>
+<tr><td><b>Fill Selected Side</b></td><td>Всю сторону дома</td></tr>
+<tr><td><b>Add Balcony to Selected</b></td><td>Добавляет балкон или другую деталь поверх стены</td></tr>
+</table>
+<p>Ручные правки сохраняются после Regenerate, если блок остался.</p>
+
+<h2>4. Пресеты: повторить дом</h2>
 <ul>
-<li><a href="tutorial.html">Туториал</a>: установка и первое здание.</li>
-<li><a href="preparation.html">Подготовка</a>: как сделать и назвать свои модули.</li>
-<li><a href="assembly.html">Сборка</a>: настройки, замена, пресеты, экспорт.</li>
-<li><a href="byhand.html">Вручную</a>: тот же дом без аддона и что даёт автоматизация.</li>
-<li><a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/blob/master/ProcBuilding_manual_ru.md">Полное руководство</a> (<a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/blob/master/ProcBuilding_manual_en.md">на английском</a>).</li>
+<li><b>Save Preset</b> — сохраняет настройки и ваши правки. Имя из параметров: <code>Brick01_3x4x5_v001.json</code>.</li>
+<li><b>Load Preset</b> — выберите файл в списке и соберите такой же дом. Текущий дом заменится.</li>
+<li><b>Open Preset Folder</b> — открыть папку. Свою папку можно задать в <b>Folder</b>.</li>
 </ul>
-<p>Связанные проекты: <a href="https://github.com/Ivanou-Dzmitry/ModuleModo">ModuleModo</a> (процедурные модули стен), <a href="https://github.com/Ivanou-Dzmitry/construction-builder">ConstructionBuilder</a> (каркасы зданий).</p>
+
+<h2>5. Экспорт в игру</h2>
+<ol>
+<li>Откройте <b>Export</b>, задайте <b>Name</b> и <b>Folder</b> (пусто — рядом с вашим <code>.blend</code>).</li>
+<li>Нажмите <b>Export FBX</b>.</li>
+</ol>
+<p>Получите один меш со сшитыми стыками и точкой опоры на земле. Старые файлы не перезаписываются (<code>_v001</code>, <code>_v002</code>...). Дом в сцене остаётся редактируемым.</p>
+<div class="note">Дома получаются прямоугольными, с плоской крышей. Другую форму доработайте руками. Все детали — в <a href="https://github.com/Ivanou-Dzmitry/ProcBuilder/blob/master/ProcBuilding_manual_ru.md">полном руководстве</a>.</div>
+
 </main>
 <footer>ProcBuilder бесплатный, с открытым кодом, лицензия GPL v3 или новее. Blender 5.2+.</footer>
 </body>
