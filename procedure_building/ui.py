@@ -4,7 +4,7 @@ from . import export as pb_export
 from . import generator as pb_generator
 from . import presets as pb_presets
 
-ADDON_VERSION = "0.22.2"
+ADDON_VERSION = "0.22.3"
 
 
 class PB_PT_main(bpy.types.Panel):
