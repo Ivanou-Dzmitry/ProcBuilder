@@ -11,7 +11,7 @@ from . import generator as pb_generator
 
 AXIS_NAMES = {'X': "Length", 'Y': "Width", 'Z': "Floors"}
 AXIS_PROPS = {'X': 'size_x', 'Y': 'size_y', 'Z': 'floors'}
-AXIS_COLORS = {'X': (0.85, 0.38, 0.42), 'Y': (0.55, 0.74, 0.32), 'Z': (0.36, 0.58, 0.92)}
+AXIS_COLORS = {'X': (0.66, 0.46, 0.90), 'Y': (0.55, 0.74, 0.32), 'Z': (0.36, 0.58, 0.92)}
 
 BUTTON_RADIUS = 26.0
 PAIR_GAP = 64.0  # px between the "+" and "-" of one axis

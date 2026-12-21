@@ -261,7 +261,7 @@ Select one or more wall blocks → choose a style under **Balcony** → select *
 Buttons are drawn around the building right in the viewport. Turn them off
 with the **Viewport Controls** button in the **Generate** section.
 
-- **Building size.** The red +/- pair is **Length**, the green one is
+- **Building size.** The violet +/- pair is **Length**, the green one is
   **Width**, the blue one above the building is **Floors**. A click changes
   the size by 1 module and rebuilds at once (like **Regenerate**: manual
   changes are kept). Length and Width have buttons on both sides: the
