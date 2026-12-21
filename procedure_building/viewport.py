@@ -12,9 +12,9 @@ AXIS_NAMES = {'X': "Length", 'Y': "Width", 'Z': "Floors"}
 AXIS_PROPS = {'X': 'size_x', 'Y': 'size_y', 'Z': 'floors'}
 AXIS_COLORS = {'X': (0.93, 0.27, 0.32), 'Y': (0.52, 0.80, 0.18), 'Z': (0.27, 0.56, 1.0)}
 
-BUTTON_RADIUS = 14.0
-PAIR_GAP = 36.0  # px between the "+" and "-" of one axis
-ARROW_RADIUS = 16.0
+BUTTON_RADIUS = 26.0
+PAIR_GAP = 64.0  # px between the "+" and "-" of one axis
+ARROW_RADIUS = 30.0
 
 
 class PB_OT_resize(bpy.types.Operator):
@@ -27,11 +27,16 @@ class PB_OT_resize(bpy.types.Operator):
         default='X',
     )
     delta: bpy.props.IntProperty(default=1)
+    side: bpy.props.EnumProperty(
+        items=[('NONE', "None", ""), ('NEG', "Min end", ""), ('POS', "Max end", "")],
+        default='NONE',
+    )
 
     @classmethod
     def description(cls, context, properties):
         sign = "+" if properties.delta > 0 else "-"
-        return f"{AXIS_NAMES[properties.axis]} {sign}1 modules, then rebuild"
+        where = {'NEG': " on this side", 'POS': " on this side"}.get(properties.side, "")
+        return f"{AXIS_NAMES[properties.axis]} {sign}1 module{where}, then rebuild"
 
     def execute(self, context):
         props = context.scene.pb_props
@@ -39,8 +44,24 @@ class PB_OT_resize(bpy.types.Operator):
         value = max(1, getattr(props, attr) + self.delta)
         if value == getattr(props, attr):
             return {'CANCELLED'}
+
+        shift = None
+        if self.axis in ('X', 'Y') and self.side != 'NONE':
+            # Grow/shrink the clicked end: the opposite end stays where it is in the world.
+            ext_attr = 'extend_x' if self.axis == 'X' else 'extend_y'
+            edge = pb_generator._axis_far if self.side == 'NEG' else pb_generator._axis_near
+            old_fixed = edge(getattr(props, ext_attr), getattr(props, attr) * props.module_size)
+            setattr(props, ext_attr, 'NEG' if self.side == 'NEG' else 'POS')
+            new_fixed = edge(getattr(props, ext_attr), value * props.module_size)
+            shift = (0 if self.axis == 'X' else 1, old_fixed - new_fixed)
+
         setattr(props, attr, value)
-        return bpy.ops.pb.generate_building()
+        result = bpy.ops.pb.generate_building()
+        if shift is not None and 'FINISHED' in result:
+            root = bpy.data.objects.get(pb_generator.BUILDING_ROOT_NAME)
+            if root is not None:
+                root.location[shift[0]] += shift[1]
+        return result
 
 
 def _style_of(obj):
@@ -196,10 +217,11 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
 
     def setup(self, context):
         self.size_buttons = {}
-        for axis in ('X', 'Y', 'Z'):
+        for axis, side in (('X', 'NEG'), ('X', 'POS'), ('Y', 'NEG'), ('Y', 'POS'), ('Z', 'NONE')):
             for delta, symbol in ((1, 'PLUS'), (-1, 'MINUS')):
-                self.size_buttons[(axis, delta)] = self._button(
-                    symbol, AXIS_COLORS[axis], BUTTON_RADIUS, "pb.resize", axis=axis, delta=delta,
+                self.size_buttons[(axis, side, delta)] = self._button(
+                    symbol, AXIS_COLORS[axis], BUTTON_RADIUS, "pb.resize",
+                    axis=axis, delta=delta, side=side,
                 )
         self.arrow_prev = self._button(
             'LEFT', (0.9, 0.9, 0.9), ARROW_RADIUS, "pb.cycle_module", direction=-1,
@@ -221,17 +243,17 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
             cx, cy = (xmin + xmax) / 2.0, (ymin + ymax) / 2.0
             zmid = zmin + (ztop - zmin) * 0.35
             anchors = {
-                'X': Vector((xmin - ms * 0.8, cy, zmid)) if props.extend_x == 'NEG'
-                else Vector((xmax + ms * 0.8, cy, zmid)),
-                'Y': Vector((cx, ymin - ms * 0.8, zmid)) if props.extend_y == 'NEG'
-                else Vector((cx, ymax + ms * 0.8, zmid)),
-                'Z': Vector((cx, cy, ztop + props.module_height * 0.8)),
+                ('X', 'NEG'): Vector((xmin - ms * 0.8, cy, zmid)),
+                ('X', 'POS'): Vector((xmax + ms * 0.8, cy, zmid)),
+                ('Y', 'NEG'): Vector((cx, ymin - ms * 0.8, zmid)),
+                ('Y', 'POS'): Vector((cx, ymax + ms * 0.8, zmid)),
+                ('Z', 'NONE'): Vector((cx, cy, ztop + props.module_height * 0.8)),
             }
-            for axis, point in anchors.items():
+            for key, point in anchors.items():
                 xy = _project(context, point)
                 for delta in (1, -1):
-                    shifted = None if xy is None else (xy[0], xy[1] + delta * PAIR_GAP)
-                    _place(self.size_buttons[(axis, delta)], shifted, BUTTON_RADIUS, context)
+                    shifted = None if xy is None else (xy[0], xy[1] + delta * PAIR_GAP / 2.0)
+                    _place(self.size_buttons[key + (delta,)], shifted, BUTTON_RADIUS, context)
 
         obj = context.active_object
         show_arrows = (

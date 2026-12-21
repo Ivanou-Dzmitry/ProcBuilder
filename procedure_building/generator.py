@@ -505,6 +505,7 @@ class PB_OT_generate_building(bpy.types.Operator):
         previous_root = bpy.data.objects.get(BUILDING_ROOT_NAME)
         previous_tris = previous_root.get('pb_last_tris') if previous_root else None
         previous_verts = previous_root.get('pb_last_verts') if previous_root else None
+        previous_location = previous_root.location.copy() if previous_root else None
 
         if _PENDING_STATE is not None:
             wall_swaps, roof_swaps, balcony_snapshots = _PENDING_STATE
@@ -521,6 +522,8 @@ class PB_OT_generate_building(bpy.types.Operator):
         root['pb_floors'] = props.floors
         root['pb_library_path'] = props.library_path
         root['pb_style'] = props.style
+        if previous_location is not None:
+            root.location = previous_location  # keep where the building was moved to
         building_collection.objects.link(root)
 
         perimeter_cells = list(_perimeter_walk(props.size_x, props.size_y))

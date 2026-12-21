@@ -264,8 +264,9 @@ with the **Viewport Controls** button in the **Generate** section.
 - **Building size.** The red +/- pair is **Length**, the green one is
   **Width**, the blue one above the building is **Floors**. A click changes
   the size by 1 module and rebuilds at once (like **Regenerate**: manual
-  changes are kept). The buttons sit at the end of the axis where the
-  building grows, according to **Grow X / Y**.
+  changes are kept). Length and Width have buttons on both sides: the
+  building grows (or shrinks) on the side you click and the opposite side
+  stays where it is. **Grow X / Y** switches by itself.
 - **Changing a module.** Select a block and arrows ◁ ▷ appear beside it. A
   click picks the previous or next module from the **Replace with** list and
   runs **Swap Selected** (for all selected blocks). If there is no other
