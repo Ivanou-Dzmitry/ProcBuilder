@@ -276,6 +276,8 @@ at the bottom of **Edit Block**).
   runs **Swap Selected** (for all selected blocks). If there is no other
   suitable module, nothing happens.
 
+![Module arrows and the module name](images/swap.webp)
+
 Hover over a button to see what it does.
 
 In the panel: the **Regenerate** button is bigger, **Grow X / Y** is two
