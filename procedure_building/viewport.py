@@ -1,5 +1,6 @@
 import math
 
+import blf
 import bpy
 import gpu
 from gpu_extras.batch import batch_for_shader
@@ -102,6 +103,22 @@ class PB_OT_cycle_module(bpy.types.Operator):
         return bpy.ops.pb.swap_module(also_matching=False)
 
 
+def _module_label(context, obj):
+    """'StyleB  (2/3)': which module the selected block shows and its place in the list."""
+    from . import properties as pb_properties
+
+    current = _style_of(obj)
+    if current is None:
+        return ""
+    try:
+        names = [i[0] for i in pb_properties.get_swap_style_items(None, context) if i[0] != 'NONE']
+    except Exception:
+        names = []
+    if current in names and len(names) > 1:
+        return f"{current}  ({names.index(current) + 1}/{len(names)})"
+    return current
+
+
 def _building_bounds(props):
     building = bpy.data.collections.get(pb_generator.BUILDING_COLLECTION_NAME)
     if building is None:
@@ -149,6 +166,9 @@ class PB_GT_circle_button(bpy.types.Gizmo):
         self.py = 0.0
         self.radius = 14.0
         self.symbol = 'PLUS'
+        self.label = ""
+        self.label_x = 0.0
+        self.label_y = 0.0
 
     def test_select(self, context, location):
         dx = location[0] - self.px
@@ -188,6 +208,19 @@ class PB_GT_circle_button(bpy.types.Gizmo):
                  white, 'TRIS')
         gpu.state.line_width_set(1.0)
         gpu.state.blend_set('NONE')
+        if self.label:
+            font = 0
+            blf.size(font, 18.0)
+            width, height = blf.dimensions(font, self.label)
+            pad = 7.0
+            x, y = self.label_x - width / 2.0, self.label_y - height / 2.0
+            gpu.state.blend_set('ALPHA')
+            fill([(x - pad, y - pad), (x + width + pad, y - pad), (x + width + pad, y + height + pad),
+                  (x - pad, y + height + pad)], (0.08, 0.08, 0.08, 0.78))
+            gpu.state.blend_set('NONE')
+            blf.color(font, 1.0, 1.0, 1.0, 1.0)
+            blf.position(font, x, y, 0.0)
+            blf.draw(font, self.label)
 
 
 class PB_GGT_controls(bpy.types.GizmoGroup):
@@ -277,6 +310,10 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
         reach = max(half + ARROW_RADIUS + 8.0, 40.0)
         _place(self.arrow_prev, (center.x - reach, center.y), ARROW_RADIUS, context)
         _place(self.arrow_next, (center.x + reach, center.y), ARROW_RADIUS, context)
+        self.arrow_prev.label = ""
+        self.arrow_next.label = _module_label(context, obj)
+        self.arrow_next.label_x = center.x
+        self.arrow_next.label_y = center.y + ARROW_RADIUS * 2.0
 
 
 classes = (PB_OT_resize, PB_OT_cycle_module, PB_GT_circle_button, PB_GGT_controls)

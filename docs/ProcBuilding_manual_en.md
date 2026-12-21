@@ -267,7 +267,7 @@ with the **Viewport Controls** button in the **Generate** section.
   changes are kept). Length and Width have buttons on both sides: the
   building grows (or shrinks) on the side you click and the opposite side
   stays where it is. **Grow X / Y** switches by itself.
-- **Changing a module.** Select a block and arrows ◁ ▷ appear beside it. A
+- **Changing a module.** Select a block and arrows ◁ ▷ appear beside it, with the current module name and its place in the list above (for example `StyleB (2/3)`). A
   click picks the previous or next module from the **Replace with** list and
   runs **Swap Selected** (for all selected blocks). If there is no other
   suitable module, nothing happens.
