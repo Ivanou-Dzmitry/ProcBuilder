@@ -100,11 +100,16 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
                     "behavior too, with a warning",
         default=False,
     )
-    show_viewport_controls: bpy.props.BoolProperty(
-        name="Viewport Controls",
+    show_size_controls: bpy.props.BoolProperty(
+        name="Viewport: Dimensions",
         description="Show clickable + / - buttons around the building in the 3D viewport "
-                    "(Length, Width, Floors) and previous/next arrows beside the selected "
-                    "block that swap its module",
+                    "(Length, Width, Floors)",
+        default=True,
+    )
+    show_module_controls: bpy.props.BoolProperty(
+        name="Viewport: Modules",
+        description="Show previous/next arrows and the module name beside the selected block "
+                    "in the 3D viewport; they swap its module",
         default=True,
     )
     include_roof: bpy.props.BoolProperty(

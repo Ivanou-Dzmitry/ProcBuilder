@@ -258,8 +258,10 @@ Select one or more wall blocks → choose a style under **Balcony** → select *
 
 ## 7. Viewport controls
 
-Buttons are drawn around the building right in the viewport. Turn them off
-with the **Viewport Controls** button in the **Generate** section.
+Buttons are drawn around the building right in the viewport. Two separate
+toggles switch them off: **Viewport: Dimensions** (the +/- size buttons, in the
+**Generate** section) and **Viewport: Modules** (the module arrows and name,
+at the bottom of **Edit Block**).
 
 - **Building size.** The violet +/- pair is **Length**, the green one is
   **Width**, the blue one above the building is **Floors**. A click changes

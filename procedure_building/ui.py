@@ -45,7 +45,7 @@ class PB_PT_main(bpy.types.Panel):
             if props.include_roof:
                 row.prop(props, "roof_grain", text="")
             box.prop(props, "use_corner_modules", toggle=True)
-            box.prop(props, "show_viewport_controls", toggle=True, icon='RESTRICT_VIEW_OFF')
+            box.prop(props, "show_size_controls", toggle=True, icon='RESTRICT_VIEW_OFF')
 
             estimate = pb_generator.estimate_stats(props)
             if estimate is not None:
@@ -90,6 +90,8 @@ class PB_PT_main(bpy.types.Panel):
                     box.operator("pb.fill_side", text="Fill Selected Side", icon='SNAP_FACE')
                     box.prop(props, "balcony_style")
                     box.operator("pb.add_balcony", text="Add Balcony to Selected", icon='ADD')
+
+                box.prop(props, "show_module_controls", toggle=True, icon='RESTRICT_VIEW_OFF')
 
         header, box = layout.panel("PB_PT_export", default_closed=True)
         header.label(text="Export", icon='EXPORT')

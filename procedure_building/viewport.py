@@ -234,7 +234,7 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
     def poll(cls, context):
         props = getattr(context.scene, "pb_props", None)
         return (
-            props is not None and props.show_viewport_controls
+            props is not None and (props.show_size_controls or props.show_module_controls)
             and bpy.data.collections.get(pb_generator.BUILDING_COLLECTION_NAME) is not None
         )
 
@@ -268,7 +268,7 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
         bounds = _building_bounds(props)
         ms = props.module_size
 
-        if bounds is None:
+        if bounds is None or not props.show_size_controls:
             for gz in self.size_buttons.values():
                 gz.hide = True
         else:
@@ -290,7 +290,7 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
 
         obj = context.active_object
         show_arrows = (
-            obj is not None and obj.get('pb_band') is not None and obj.select_get()
+            props.show_module_controls and obj is not None and obj.get('pb_band') is not None and obj.select_get()
             and obj.instance_collection is not None
         )
         if not show_arrows:
