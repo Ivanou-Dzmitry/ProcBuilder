@@ -11,7 +11,7 @@ from . import generator as pb_generator
 
 AXIS_NAMES = {'X': "Length", 'Y': "Width", 'Z': "Floors"}
 AXIS_PROPS = {'X': 'size_x', 'Y': 'size_y', 'Z': 'floors'}
-AXIS_COLORS = {'X': (0.93, 0.27, 0.32), 'Y': (0.52, 0.80, 0.18), 'Z': (0.27, 0.56, 1.0)}
+AXIS_COLORS = {'X': (0.85, 0.38, 0.42), 'Y': (0.55, 0.74, 0.32), 'Z': (0.36, 0.58, 0.92)}
 
 BUTTON_RADIUS = 26.0
 PAIR_GAP = 64.0  # px between the "+" and "-" of one axis
@@ -190,11 +190,11 @@ class PB_GT_circle_button(bpy.types.Gizmo):
 
         scale = 1.12 if hot else 1.0
         fill([(cx, cy)] + _circle(cx, cy, r * scale) + [(cx + r * scale, cy)],
-             rgb + (1.0 if hot else 0.85,))
+             rgb + (0.95 if hot else 0.38,))
         gpu.state.line_width_set(1.5)
         outline = _circle(cx, cy, r * scale)
-        fill(outline + [outline[0]], (0.0, 0.0, 0.0, 0.6), 'LINE_STRIP')
-        white = (1.0, 1.0, 1.0, 1.0)
+        fill(outline + [outline[0]], (0.0, 0.0, 0.0, 0.5 if hot else 0.18), 'LINE_STRIP')
+        white = (1.0, 1.0, 1.0, 1.0 if hot else 0.6)
         k = r * 0.5
         gpu.state.line_width_set(2.5)
         if self.symbol == 'PLUS':
