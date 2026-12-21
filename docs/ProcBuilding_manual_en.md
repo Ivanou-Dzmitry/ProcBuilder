@@ -1,4 +1,4 @@
-# ProcBuilder — Tutorial (v0.22.1)
+# ProcBuilder — Tutorial (v0.22.2)
 
 A Blender add-on that assembles a rectangular box-style building from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). 
 
@@ -279,7 +279,7 @@ at the bottom of **Edit Block**).
   the size by 1 module and rebuilds at once (like **Regenerate**: manual
   changes are kept). Length and Width have buttons on both sides: the
   building grows (or shrinks) on the side you click and the opposite side
-  stays where it is. **Grow X / Y** switches by itself.
+  stays where it is. **Grow X / Y** switches by itself, and the existing blocks (swaps, balconies, roof tiles) stay on their spots.
 - **Changing a module.** Select a block and arrows ◁ ▷ appear beside it, with the current module name and its place in the list above (for example `StyleB (2/3)`). A
   click picks the previous or next module from the **Replace with** list and
   runs **Swap Selected** (for all selected blocks). If there is no other

@@ -18,6 +18,21 @@ PAIR_GAP = 64.0  # px between the "+" and "-" of one axis
 ARROW_RADIUS = 30.0
 
 
+def _mirror_slots(axis, count):
+    """Renumber the cells along one axis (k -> count-1-k) on the existing building."""
+    building = bpy.data.collections.get(pb_generator.BUILDING_COLLECTION_NAME)
+    if building is None:
+        return
+    sides = ('S', 'N') if axis == 'X' else ('E', 'W')
+    grid_key = 'pb_grid_i' if axis == 'X' else 'pb_grid_j'
+    for obj in building.objects:
+        role = obj.get('pb_role')
+        if role in ('wall', 'balcony') and obj.get('pb_side') in sides and 'pb_local_pos' in obj:
+            obj['pb_local_pos'] = count - 1 - obj['pb_local_pos']
+        elif role == 'roof' and grid_key in obj:
+            obj[grid_key] = count - 1 - obj[grid_key]
+
+
 class PB_OT_resize(bpy.types.Operator):
     bl_idname = "pb.resize"
     bl_label = "Resize Building"
@@ -52,7 +67,12 @@ class PB_OT_resize(bpy.types.Operator):
             ext_attr = 'extend_x' if self.axis == 'X' else 'extend_y'
             edge = pb_generator._axis_far if self.side == 'NEG' else pb_generator._axis_near
             old_fixed = edge(getattr(props, ext_attr), getattr(props, attr) * props.module_size)
-            setattr(props, ext_attr, 'NEG' if self.side == 'NEG' else 'POS')
+            new_ext = 'NEG' if self.side == 'NEG' else 'POS'
+            if (getattr(props, ext_attr) == 'NEG') != (new_ext == 'NEG'):
+                # NEG counts cells from the other end: renumber the slots so every block
+                # (swaps, balconies, roof tiles) stays on the same spot instead of mirroring.
+                _mirror_slots(self.axis, getattr(props, attr))
+            setattr(props, ext_attr, new_ext)
             new_fixed = edge(getattr(props, ext_attr), value * props.module_size)
             shift = (0 if self.axis == 'X' else 1, old_fixed - new_fixed)
 
