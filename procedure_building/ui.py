@@ -88,10 +88,15 @@ class PB_PT_main(bpy.types.Panel):
 
                 if obj.get('pb_role') == 'wall':
                     box.operator("pb.fill_side", text="Fill Selected Side", icon='SNAP_FACE')
-                    box.prop(props, "balcony_style")
-                    box.operator("pb.add_balcony", text="Add Balcony to Selected", icon='ADD')
 
                 box.prop(props, "show_module_controls", toggle=True, icon='RESTRICT_VIEW_OFF')
+
+            if obj.get('pb_role') == 'wall':
+                header, box = layout.panel("PB_PT_balcony", default_closed=True)
+                header.label(text="Balcony", icon='MOD_BUILD')
+                if box:
+                    box.prop(props, "balcony_style", text="Style")
+                    box.operator("pb.add_balcony", text="Add Balcony to Selected", icon='ADD')
 
         header, box = layout.panel("PB_PT_export", default_closed=True)
         header.label(text="Export", icon='EXPORT')
