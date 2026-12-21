@@ -1,4 +1,4 @@
-# ProcBuilder — Tutorial (v0.20.1)
+# ProcBuilder — Tutorial (v0.21.1)
 
 A Blender add-on that assembles a rectangular box-style building from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). 
 
@@ -17,10 +17,10 @@ The add-on version is always shown in the panel header (`ProcBuilder vX.Y.Z`), m
 3. Enable the **ProcBuilder** add-on if it is not enabled automatically.
 4. Open **3D Viewport → N-panel (right side) → ProcBuilder**.
 
-The panel's sections (**Generate**, **Edit Block**, **Export**,
+The panel's sections (**Generate**, **Edit Block**, **Balcony**, **Export**,
 **Prepare Module**, **Presets**) are collapsible - click the arrow to the left of a
 section's title. **Generate** and **Edit Block** start expanded (used
-most often); **Export**/**Prepare Module**/**Presets** start collapsed
+most often); **Balcony**/**Export**/**Prepare Module**/**Presets** start collapsed
 (not always needed). Each section remembers its own expanded/collapsed
 state across sessions.
 
@@ -33,7 +33,7 @@ state across sessions.
 - **Module** — one building block: a 3D object (or several meshes that always belong together) that the add-on places repeatedly as a **Collection Instance**. A Collection Instance is not a copy of the mesh, but a reference to a shared collection; swapping a module simply points the same object to another collection. One module fills one grid cell: `module_size × module_size` meters in plan and `module_height` in height, or its own measured height for `bottom` and roof modules (see **Generate**).
 - **Band** — the role of a module: `bottom` (ground floor), `middle` (all intermediate floors), `top` (top floor), `roof`, `underground` (an extra row below the ground floor), `balcony`, or `bottomcorner`/`middlecorner` (a dedicated corner piece; see **Corner modules**). The same band can apply to multiple floors, such as `middle` for every intermediate floor.
 - **Style** — a set of modules with the same visual appearance (brick, concrete, panel, and so on), grouped under a common name: `PB_<band>_<Style>`. One library can contain multiple styles, which you select from the **Style** dropdown.
-- **Balcony** — a special type of module. Unlike bottom/middle/top/roof/underground modules, balconies are **not placed automatically** by Generate. Add them manually, one at a time, to an already-generated wall block with **Add Balcony to Selected** (see **Edit Block**). A balcony is an extra object attached to the selected wall, so you decide which floor and side gets one rather than placing one on every cell. The name is only a label: this role is for any add-on piece that sits on top of a wall module, such as an awning, an air conditioner, a sign or shutters.
+- **Balcony** — a special type of module. Unlike bottom/middle/top/roof/underground modules, balconies are **not placed automatically** by Generate. Add them manually, one at a time, to an already-generated wall block with **Add Balcony to Selected** (see **Balcony**). A balcony is an extra object attached to the selected wall, so you decide which floor and side gets one rather than placing one on every cell. The name is only a label: this role is for any add-on piece that sits on top of a wall module, such as an awning, an air conditioner, a sign or shutters.
 - **Library** — a separate `.blend` file that contains all modules, grouped into collections named `PB_<band>_<Style>`. The working file, where the building is assembled, is a different file. The add-on links (`bpy.data.libraries.load`) the required collections from the library on demand instead of copying everything at once.
 
 All building modules must be stored in a separate `.blend` library file. The module is identified **by its collection name**, not by its contents:
@@ -231,7 +231,7 @@ Corner blocks are supported too. When a corner block is selected, **Replace with
 
 ### Balconies
 
-Select one or more wall blocks → choose a style under **Balcony** → select **Add Balcony to Selected**. A balcony is placed at the same position and rotation as each selected wall block. The balcony module must be modeled so that it fits the wall correctly at that position. It does not have to be a balcony: any piece that goes on top of a wall module can use this role.
+Balconies have their own **Balcony** section, right below **Edit Block**. It is collapsed by default (balconies are rarely needed) and appears when a wall block is selected. Select one or more wall blocks → open **Balcony** → choose a style → select **Add Balcony to Selected**. A balcony is placed at the same position and rotation as each selected wall block. The balcony module must be modeled so that it fits the wall correctly at that position. It does not have to be a balcony: any piece that goes on top of a wall module can use this role.
 
 ---
 
