@@ -263,6 +263,8 @@ toggles switch them off: **Viewport: Dimensions** (the +/- size buttons, in the
 **Generate** section) and **Viewport: Modules** (the module arrows and name,
 at the bottom of **Edit Block**).
 
+![Viewport buttons](images/viewport.webp)
+
 - **Building size.** The violet +/- pair is **Length**, the green one is
   **Width**, the blue one above the building is **Floors**. A click changes
   the size by 1 module and rebuilds at once (like **Regenerate**: manual
