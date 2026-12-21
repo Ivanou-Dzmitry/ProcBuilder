@@ -100,6 +100,13 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
                     "behavior too, with a warning",
         default=False,
     )
+    show_viewport_controls: bpy.props.BoolProperty(
+        name="Viewport Controls",
+        description="Show clickable + / - buttons around the building in the 3D viewport "
+                    "(Length, Width, Floors) and previous/next arrows beside the selected "
+                    "block that swap its module",
+        default=True,
+    )
     include_roof: bpy.props.BoolProperty(
         name="Add Roof",
         description="Cap the building with a flat grid of PB_roof_<Style> tiles",
@@ -204,21 +211,6 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
             ('sill', "Sill", ""),
             ('trim', "Trim", ""),
         ],
-    )
-    parapet_depth: bpy.props.FloatProperty(
-        name="Depth",
-        description="Bevel depth for the parapet profile built from the selected edges",
-        default=0.2,
-        min=0.001,
-        subtype='DISTANCE',
-    )
-    parapet_resolution: bpy.props.IntProperty(
-        name="Resolution",
-        description="Bevel resolution for the parapet profile - 0 for a square profile, "
-                    "higher for a rounded one",
-        default=0,
-        min=0,
-        max=32,
     )
 
 

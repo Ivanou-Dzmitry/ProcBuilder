@@ -1,6 +1,6 @@
 # ProcBuilder — Tutorial (v0.20.1)
 
-A Blender add-on that assembles a rectangular box-style building from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). It also includes a separate **Tools** section for post-processing arbitrary geometry, such as parapets and mesh cleanup, independently of the generator.
+A Blender add-on that assembles a rectangular box-style building from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). 
 
 The add-on version is always shown in the panel header (`ProcBuilder vX.Y.Z`), making it easy to verify that a reinstall actually updated the add-on.
 
@@ -17,10 +17,10 @@ The add-on version is always shown in the panel header (`ProcBuilder vX.Y.Z`), m
 3. Enable the **ProcBuilder** add-on if it is not enabled automatically.
 4. Open **3D Viewport → N-panel (right side) → ProcBuilder**.
 
-The panel's sections (**Generate**, **Edit Block**, **Export**, **Tools**,
-**Prepare Module**) are collapsible - click the arrow to the left of a
+The panel's sections (**Generate**, **Edit Block**, **Export**,
+**Prepare Module**, **Presets**) are collapsible - click the arrow to the left of a
 section's title. **Generate** and **Edit Block** start expanded (used
-most often); **Export**/**Tools**/**Prepare Module** start collapsed
+most often); **Export**/**Prepare Module**/**Presets** start collapsed
 (not always needed). Each section remembers its own expanded/collapsed
 state across sessions.
 
@@ -256,32 +256,27 @@ Select one or more wall blocks → choose a style under **Balcony** → select *
 
 ---
 
-## 7. Tools — post-processing arbitrary geometry
+## 7. Viewport controls
 
-This is a separate group **not connected to the generator**. It works on any mesh in Edit Mode, usually on already exported or merged building geometry, but it can be used with any object.
+Buttons are drawn around the building right in the viewport. Turn them off
+with the **Viewport Controls** button in the **Generate** section.
 
-### Make Parapet From Selection
+- **Building size.** The red +/- pair is **Length**, the green one is
+  **Width**, the blue one above the building is **Floors**. A click changes
+  the size by 1 module and rebuilds at once (like **Regenerate**: manual
+  changes are kept). The buttons sit at the end of the axis where the
+  building grows, according to **Grow X / Y**.
+- **Changing a module.** Select a block and arrows ◁ ▷ appear beside it. A
+  click picks the previous or next module from the **Replace with** list and
+  runs **Swap Selected** (for all selected blocks). If there is no other
+  suitable module, nothing happens.
 
-**Purpose:** Quickly create a decorative parapet or cap with a diamond-shaped profile along selected edges, without manually going through six menu operations.
+Hover over a button to see what it does.
 
-**How it works:** One click runs the entire pipeline:
-
-1. `Mesh → Separate → Selection` — selected edges are moved to a new object.
-2. `Object → Convert → Curve`.
-3. `Bevel: Depth = <Depth>, Resolution = <Resolution>`. Resolution 0 creates a square profile; higher values create a rounded profile, up to an almost circular profile.
-4. Set `Tilt = 45°` for every spline point so the profile is oriented as a diamond.
-5. **At corner points where the curve direction actually changes, the profile radius is multiplied by `1 / cos(turn angle / 2)`.** Without this compensation, the profile appears narrower at sharp, usually 90° corners. This is a standard POLY curve bevel artifact: Blender orients the profile along the angle bisector, reducing its visible width along the wall by `cos(45°) ≈ 0.71`. The radius is not changed on straight sections where the direction does not change.
-6. `Convert to Mesh`.
-
-The result is a new **Parapet** object. The original object no longer contains the selected edges because they were moved to Parapet by Separate.
-
-The corner compensation formula (`1/cos(turn angle/2)`) works for any profile. It scales the curve point's `radius` and does not depend on the cross-section shape, so a round parapet also connects correctly at corners without narrowing.
-
-**Requirements:** The active mode must be Edit Mode on a mesh object, and some edges must be selected. Otherwise the operation reports `Nothing was separated`. The **Depth** field defaults to 0.2 m and **Resolution** defaults to 0.
-
-Because building walls are usually zero-thickness planes, the parapet profile extends **symmetrically on both sides** of the wall plane. The same strip appears outside and inside the building at the same distance (`radius`/`Depth`) from the original edge. This is expected: the bevel profile is centered on the curve, and the curve lies directly on the zero-thickness wall plane.
-
-> An experimental **Remove Interior Faces** button was removed in v0.9.1. It used a ray-cast point-in-solid test to find and delete faces buried inside other geometry. The approach works for closed solid volumes, such as intersecting cubes, but building walls are flat, zero-thickness faces rather than closed volumes, so the point-in-mesh test was unreliable on real building geometry. It could delete the wrong face or do nothing. No reliable solution for flat geometry was found in a reasonable amount of time, so the unreliable tool was removed.
+In the panel: the **Regenerate** button is bigger, **Grow X / Y** is two
+narrow dropdowns in one row, and the selected block's info (floor, band,
+role, side) is on one line. This place used to hold the **Tools** section
+with Make Parapet; it was removed in 0.21.0.
 
 ---
 
@@ -361,5 +356,5 @@ library reach the building, but not always immediately.
 
 - There are no floor slabs between stories. The generator creates walls, an optional roof, and an optional underground row.
 - Dedicated corner modules are supported only for `bottom`/`middle`. Without a corner module, and always for `top`, each corner consists of two wall modules meeting at 90°. This works cleanly for flat modules; modules with real thickness or depth visibly overlap at the corner.
-- Regenerate preserves wall/roof swaps and balconies for slots that still exist after rebuilding (see **Generate**). Tools objects such as **Parapet** are not part of the `Building` collection, so they remain in place unchanged during regeneration; they are not deleted or recalculated.
+- Regenerate preserves wall/roof swaps and balconies for slots that still exist after rebuilding (see **Generate**).
 - There is no Asset Browser integration. Modules are discovered by collection name.

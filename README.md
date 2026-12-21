@@ -25,7 +25,7 @@ It is made for **game development and prototyping**: fast results and light geom
 1. **Generate** section: set **Library** to your module `.blend` file and pick a **Style**.
 2. Set **Length**, **Width** and **Floors**. These are counted in modules, not meters.
 3. Optional: turn on **Add Roof** or **Add Underground Row**.
-4. Press **Generate**. The panel shows the estimated triangle count before you press and the real one after.
+4. Press **Generate**. You can also click the **+** / **-** buttons around the house in the viewport (red Length, green Width, blue Floors). The panel shows the estimated triangle count before you press and the real one after.
 5. Change the numbers and press **Regenerate** to rebuild. Your manual swaps are kept where the slot still exists.
 
 ### Change parts by hand
@@ -33,6 +33,7 @@ It is made for **game development and prototyping**: fast results and light geom
 Click a block of the building. In **Edit Block**:
 
 - **Replace with** + **Swap Selected** replaces the selected blocks (you can select many).
+- **◀ ▶** beside a selected block: previous / next module from the list, swapped at once.
 - **Swap All Matching** replaces every block that uses the same module.
 - **Fill Selected Side** replaces a whole side of the building at once.
 - **Add Balcony to Selected** adds a balcony. Balconies are never placed automatically. The name is only a label: this role is for any add-on piece that sits on top of a wall module (an awning, an air conditioner, a sign...).

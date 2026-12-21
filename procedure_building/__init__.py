@@ -5,10 +5,10 @@ from . import swap
 from . import export
 from . import presets
 from . import authoring
-from . import tools
+from . import viewport
 from . import ui
 
-modules = (properties, library, generator, swap, export, presets, authoring, tools, ui)
+modules = (properties, library, generator, swap, export, presets, authoring, viewport, ui)
 
 
 def register():

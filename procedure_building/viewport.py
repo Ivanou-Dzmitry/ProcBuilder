@@ -1,0 +1,214 @@
+import bpy
+from bpy_extras.view3d_utils import location_3d_to_region_2d
+from mathutils import Matrix, Vector
+
+from . import generator as pb_generator
+
+AXIS_NAMES = {'X': "Length", 'Y': "Width", 'Z': "Floors"}
+AXIS_PROPS = {'X': 'size_x', 'Y': 'size_y', 'Z': 'floors'}
+AXIS_COLORS = {'X': (0.93, 0.27, 0.32), 'Y': (0.52, 0.80, 0.18), 'Z': (0.27, 0.56, 1.0)}
+
+BUTTON_RADIUS = 14.0
+PAIR_GAP = 36.0  # px between the "+" and "-" of one axis
+ARROW_RADIUS = 16.0
+
+
+class PB_OT_resize(bpy.types.Operator):
+    bl_idname = "pb.resize"
+    bl_label = "Resize Building"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    axis: bpy.props.EnumProperty(
+        items=[('X', "Length", ""), ('Y', "Width", ""), ('Z', "Floors", "")],
+        default='X',
+    )
+    delta: bpy.props.IntProperty(default=1)
+
+    @classmethod
+    def description(cls, context, properties):
+        sign = "+" if properties.delta > 0 else "-"
+        return f"{AXIS_NAMES[properties.axis]} {sign}1 modules, then rebuild"
+
+    def execute(self, context):
+        props = context.scene.pb_props
+        attr = AXIS_PROPS[self.axis]
+        value = max(1, getattr(props, attr) + self.delta)
+        if value == getattr(props, attr):
+            return {'CANCELLED'}
+        setattr(props, attr, value)
+        return bpy.ops.pb.generate_building()
+
+
+def _style_of(obj):
+    """The style part of the module an object currently shows (PB_<band>_<style>)."""
+    coll = obj.instance_collection
+    if coll is None:
+        return None
+    parts = coll.name.split('_', 2)
+    return parts[2] if len(parts) == 3 else None
+
+
+class PB_OT_cycle_module(bpy.types.Operator):
+    bl_idname = "pb.cycle_module"
+    bl_label = "Previous / Next Module"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    direction: bpy.props.IntProperty(default=1)
+
+    @classmethod
+    def description(cls, context, properties):
+        which = "Next" if properties.direction > 0 else "Previous"
+        return f"{which} module from the Replace with list: swaps the selected blocks"
+
+    def execute(self, context):
+        from . import properties as pb_properties
+
+        obj = context.active_object
+        if obj is None or 'pb_band' not in obj:
+            return {'CANCELLED'}
+        props = context.scene.pb_props
+        names = [i[0] for i in pb_properties.get_swap_style_items(None, context) if i[0] != 'NONE']
+        if len(names) < 2:
+            self.report({'INFO'}, "No other module of this kind in the library")
+            return {'CANCELLED'}
+        current = _style_of(obj)
+        index = names.index(current) if current in names else (-1 if self.direction > 0 else 0)
+        props.swap_style = names[(index + self.direction) % len(names)]
+        return bpy.ops.pb.swap_module(also_matching=False)
+
+
+def _building_bounds(props):
+    building = bpy.data.collections.get(pb_generator.BUILDING_COLLECTION_NAME)
+    if building is None:
+        return None
+    points = [
+        o.matrix_world.translation for o in building.objects
+        if o.get('pb_role') == 'wall' and o.get('pb_floor', 0) >= 0
+    ]
+    if not points:
+        return None
+    xs = [p.x for p in points]
+    ys = [p.y for p in points]
+    zs = [p.z for p in points]
+    return min(xs), max(xs), min(ys), max(ys), min(zs), max(zs) + props.module_height
+
+
+def _project(context, point):
+    if context.region is None or context.region_data is None:
+        return None
+    return location_3d_to_region_2d(context.region, context.region_data, point)
+
+
+def _place(gizmo, xy, radius):
+    if xy is None:
+        gizmo.hide = True
+        return
+    gizmo.hide = False
+    gizmo.matrix_basis = Matrix.Translation((xy[0], xy[1], 0.0)) @ Matrix.Scale(radius, 4)
+
+
+class PB_GGT_controls(bpy.types.GizmoGroup):
+    bl_idname = "PB_GGT_controls"
+    bl_label = "ProcBuilder viewport controls"
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'WINDOW'
+    bl_options = {'PERSISTENT'}
+
+    @classmethod
+    def poll(cls, context):
+        props = getattr(context.scene, "pb_props", None)
+        return (
+            props is not None and props.show_viewport_controls
+            and bpy.data.collections.get(pb_generator.BUILDING_COLLECTION_NAME) is not None
+        )
+
+    def _button(self, icon, color, radius, operator, **op_props):
+        gz = self.gizmos.new("GIZMO_GT_button_2d")
+        gz.icon = icon
+        gz.draw_options = {'BACKDROP', 'OUTLINE'}
+        gz.color = color
+        gz.alpha = 0.8
+        gz.color_highlight = color
+        gz.alpha_highlight = 1.0
+        gz.scale_basis = 1.0
+        gz.use_tooltip = True
+        gz.use_draw_scale = False
+        target = gz.target_set_operator(operator)
+        for key, value in op_props.items():
+            setattr(target, key, value)
+        return gz
+
+    def setup(self, context):
+        self.size_buttons = {}
+        for axis in ('X', 'Y', 'Z'):
+            for delta, icon in ((1, 'ADD'), (-1, 'REMOVE')):
+                self.size_buttons[(axis, delta)] = self._button(
+                    icon, AXIS_COLORS[axis], BUTTON_RADIUS, "pb.resize", axis=axis, delta=delta,
+                )
+        self.arrow_prev = self._button(
+            'TRIA_LEFT', (0.9, 0.9, 0.9), ARROW_RADIUS, "pb.cycle_module", direction=-1,
+        )
+        self.arrow_next = self._button(
+            'TRIA_RIGHT', (0.9, 0.9, 0.9), ARROW_RADIUS, "pb.cycle_module", direction=1,
+        )
+
+    def draw_prepare(self, context):
+        props = context.scene.pb_props
+        bounds = _building_bounds(props)
+        ms = props.module_size
+
+        if bounds is None:
+            for gz in self.size_buttons.values():
+                gz.hide = True
+        else:
+            xmin, xmax, ymin, ymax, zmin, ztop = bounds
+            cx, cy = (xmin + xmax) / 2.0, (ymin + ymax) / 2.0
+            zmid = zmin + (ztop - zmin) * 0.35
+            anchors = {
+                'X': Vector((xmin - ms * 0.8, cy, zmid)) if props.extend_x == 'NEG'
+                else Vector((xmax + ms * 0.8, cy, zmid)),
+                'Y': Vector((cx, ymin - ms * 0.8, zmid)) if props.extend_y == 'NEG'
+                else Vector((cx, ymax + ms * 0.8, zmid)),
+                'Z': Vector((cx, cy, ztop + props.module_height * 0.8)),
+            }
+            for axis, point in anchors.items():
+                xy = _project(context, point)
+                for delta in (1, -1):
+                    shifted = None if xy is None else (xy[0], xy[1] + delta * PAIR_GAP)
+                    _place(self.size_buttons[(axis, delta)], shifted, BUTTON_RADIUS)
+
+        obj = context.active_object
+        show_arrows = (
+            obj is not None and obj.get('pb_band') is not None and obj.select_get()
+            and obj.instance_collection is not None
+        )
+        if not show_arrows:
+            self.arrow_prev.hide = True
+            self.arrow_next.hide = True
+            return
+        mw = obj.matrix_world
+        mid_z = props.module_height / 2.0
+        left = _project(context, mw @ Vector((-ms / 2.0, 0.0, mid_z)))
+        right = _project(context, mw @ Vector((ms / 2.0, 0.0, mid_z)))
+        if left is None or right is None:
+            self.arrow_prev.hide = True
+            self.arrow_next.hide = True
+            return
+        center = (left + right) / 2.0
+        half = abs(right.x - left.x) / 2.0
+        reach = max(half + ARROW_RADIUS + 8.0, 40.0)
+        _place(self.arrow_prev, (center.x - reach, center.y), ARROW_RADIUS)
+        _place(self.arrow_next, (center.x + reach, center.y), ARROW_RADIUS)
+
+
+classes = (PB_OT_resize, PB_OT_cycle_module, PB_GGT_controls)
+
+
+def register():
+    for cls in classes:
+        bpy.utils.register_class(cls)
+
+
+def unregister():
+    for cls in reversed(classes):
+        bpy.utils.unregister_class(cls)

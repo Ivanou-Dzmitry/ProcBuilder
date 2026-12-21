@@ -4,7 +4,7 @@ from . import export as pb_export
 from . import generator as pb_generator
 from . import presets as pb_presets
 
-ADDON_VERSION = "0.20.1"
+ADDON_VERSION = "0.21.0"
 
 
 class PB_PT_main(bpy.types.Panel):
@@ -28,10 +28,11 @@ class PB_PT_main(bpy.types.Panel):
             row.prop(props, "size_x")
             row.prop(props, "size_y")
             row.prop(props, "floors")
-            row = box.row(align=True)
-            row.prop(props, "extend_x")
-            row.prop(props, "extend_y")
-            box.label(text="X = Length, Y = Width", icon='INFO')
+            split = box.split(factor=0.5)
+            split.label(text="Grow X / Y", icon='INFO')
+            row = split.row(align=True)
+            row.prop(props, "extend_x", text="")
+            row.prop(props, "extend_y", text="")
             row = box.row(align=True)
             row.prop(props, "module_size")
             row.prop(props, "module_height")
@@ -44,6 +45,7 @@ class PB_PT_main(bpy.types.Panel):
             if props.include_roof:
                 row.prop(props, "roof_grain", text="")
             box.prop(props, "use_corner_modules", toggle=True)
+            box.prop(props, "show_viewport_controls", toggle=True, icon='RESTRICT_VIEW_OFF')
 
             estimate = pb_generator.estimate_stats(props)
             if estimate is not None:
@@ -51,7 +53,9 @@ class PB_PT_main(bpy.types.Panel):
                 box.label(text=f"Estimate: {count} modules, ~{tris:,} tris")
 
             exists = bpy.data.collections.get("Building") is not None
-            box.operator(
+            big = box.row()
+            big.scale_y = 2.0
+            big.operator(
                 "pb.generate_building",
                 text="Regenerate" if exists else "Generate",
                 icon='FILE_REFRESH' if exists else 'HOME',
@@ -66,13 +70,12 @@ class PB_PT_main(bpy.types.Panel):
             header, box = layout.panel("PB_PT_edit_block", default_closed=False)
             header.label(text="Edit Block", icon='MODIFIER')
             if box:
-                col = box.column(align=True)
+                info = [obj.get('pb_band'), obj.get('pb_role')]
                 if 'pb_floor' in obj:
-                    col.label(text=f"Floor: {obj.get('pb_floor')}")
-                col.label(text=f"Band: {obj.get('pb_band')}")
-                col.label(text=f"Role: {obj.get('pb_role')}")
+                    info.insert(0, f"Floor {obj.get('pb_floor')}")
                 if 'pb_side' in obj:
-                    col.label(text=f"Side: {obj.get('pb_side')}")
+                    info.append(f"Side {obj.get('pb_side')}")
+                box.label(text="  \u00b7  ".join(str(x) for x in info))
 
                 box.prop(props, "swap_style")
                 row = box.row(align=True)
@@ -96,16 +99,6 @@ class PB_PT_main(bpy.types.Panel):
             box.label(text=f"Saves to: {pb_export.resolve_export_dir(props)}")
             box.operator("pb.export_fbx", text="Export FBX", icon='EXPORT')
             box.operator("pb.open_export_folder", text="Open Export Folder", icon='FILE_FOLDER')
-
-        header, box = layout.panel("PB_PT_tools", default_closed=True)
-        header.label(text="Tools", icon='TOOL_SETTINGS')
-        if box:
-            row = box.row(align=True)
-            row.prop(props, "parapet_depth")
-            row.prop(props, "parapet_resolution")
-            box.operator(
-                "pb.make_parapet", text="Make Parapet From Selection", icon='CURVE_DATA',
-            )
 
         header, box = layout.panel("PB_PT_prepare_module", default_closed=True)
         header.label(text="Prepare Module (for library)", icon='OUTLINER_COLLECTION')
