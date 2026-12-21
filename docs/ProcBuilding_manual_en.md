@@ -1,4 +1,4 @@
-# ProcBuilder — Tutorial (v0.21.1)
+# ProcBuilder — Tutorial (v0.22.0)
 
 A Blender add-on that assembles a rectangular box-style building from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). 
 
@@ -182,6 +182,15 @@ The two axes are independent dropdowns:
 For example, set Extend X = `Center` and Extend Y = `Y-` to grow the length symmetrically while extending the width only to the south, keeping the north facade in place.
 
 When you change only Length or Width, existing blocks, including swaps and balconies, **stay in place**. New modules are added only at the growing edge. If you change the Extend X/Y setting itself between generations, such as from `X+` to `X-`, the existing wall moves to the opposite side because you changed which edge the building grows from. This is expected. `Center` behaves differently by design: growth is split between both sides, so existing blocks move slightly on every Regenerate even when the Extend setting itself does not change.
+
+### Repeat Last Row / Repeat Last Column
+
+Two toggles in **Generate** (both on by default) control what the new slots get when the building grows.
+
+- **Repeat Last Row**: when **Floors** grows, the new floors copy the last middle floor, with its modules, swaps and balconies, instead of the default modules. The bottom and top floors stay as they are.
+- **Repeat Last Column**: when **Length** or **Width** grows, the new columns copy the last column along that wall in the same way. The end cell of the wall is not copied.
+
+Turn a toggle off to get the default module of the style in new slots. Both work with the **+** / **-** buttons in the viewport and with a plain **Regenerate**. They need at least 3 floors (or 3 modules along the wall); with less there is no middle floor or column to copy.
 
 ### Automatic height for the bottom floor
 

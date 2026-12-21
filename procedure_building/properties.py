@@ -112,6 +112,18 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
                     "in the 3D viewport; they swap its module",
         default=True,
     )
+    repeat_last_row: bpy.props.BoolProperty(
+        name="Repeat Last Row",
+        description="When Floors grows, the new floors copy the last middle floor "
+                    "(its modules, including swaps and balconies) instead of the default modules",
+        default=True,
+    )
+    repeat_last_column: bpy.props.BoolProperty(
+        name="Repeat Last Column",
+        description="When Length or Width grows, the new columns copy the last column "
+                    "(its modules, including swaps and balconies) instead of the default modules",
+        default=True,
+    )
     include_roof: bpy.props.BoolProperty(
         name="Add Roof",
         description="Cap the building with a flat grid of PB_roof_<Style> tiles",

@@ -4,7 +4,7 @@ from . import export as pb_export
 from . import generator as pb_generator
 from . import presets as pb_presets
 
-ADDON_VERSION = "0.21.1"
+ADDON_VERSION = "0.22.0"
 
 
 class PB_PT_main(bpy.types.Panel):
@@ -45,6 +45,9 @@ class PB_PT_main(bpy.types.Panel):
             if props.include_roof:
                 row.prop(props, "roof_grain", text="")
             box.prop(props, "use_corner_modules", toggle=True)
+            row = box.row(align=True)
+            row.prop(props, "repeat_last_row", toggle=True)
+            row.prop(props, "repeat_last_column", toggle=True)
             box.prop(props, "show_size_controls", toggle=True, icon='RESTRICT_VIEW_OFF')
 
             estimate = pb_generator.estimate_stats(props)

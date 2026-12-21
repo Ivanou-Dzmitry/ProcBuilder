@@ -438,6 +438,53 @@ def _snapshot_building_state():
     return wall_swaps, roof_swaps, balcony_snapshots
 
 
+def _repeat_last_rows_and_columns(wall_swaps, roof_swaps, balcony_snapshots, old, props):
+    """Fill the slots a size increase creates with a copy of the last existing row / column,
+    so growing the building continues the pattern instead of dropping in default modules.
+    `old` is (size_x, size_y, floors) of the building before this Generate. Only touches slots
+    that did not exist before, plus the old top floor / old end cell, whose band or role the
+    growth changes."""
+    old_x, old_y, old_floors = old
+
+    def balconies_of(match):
+        return [dict(b) for b in balcony_snapshots if match(b)]
+
+    if props.repeat_last_row and props.floors > old_floors and old_floors >= 3:
+        source = old_floors - 2  # last middle floor
+        sources = {k: v for k, v in wall_swaps.items() if k[0] == source and v[1] == 'middle'}
+        extra_balconies = balconies_of(lambda b: b['floor'] == source)
+        for floor in range(old_floors - 1, props.floors - 1):
+            for (_f, side, pos), (name, _band) in sources.items():
+                wall_swaps[(floor, side, pos)] = (name, 'middle')
+            for b in extra_balconies:
+                b = dict(b)
+                b['floor'] = floor
+                balcony_snapshots.append(b)
+
+    if props.repeat_last_column:
+        for axis_sides, old_n, new_n in ((('S', 'N'), old_x, props.size_x), (('E', 'W'), old_y, props.size_y)):
+            if new_n <= old_n or old_n < 3:
+                continue
+            source = old_n - 2  # last column that is not an end cell
+            sources = {k: v for k, v in wall_swaps.items() if k[1] in axis_sides and k[2] == source}
+            extra_balconies = balconies_of(lambda b: b['side'] in axis_sides and b['local_pos'] == source)
+            for pos in range(old_n - 1, new_n - 1):
+                for (floor, side, _p), value in sources.items():
+                    wall_swaps[(floor, side, pos)] = value
+                for b in extra_balconies:
+                    b = dict(b)
+                    b['local_pos'] = pos
+                    balcony_snapshots.append(b)
+        for (new_n, old_n, index) in ((props.size_x, old_x, 0), (props.size_y, old_y, 1)):
+            if new_n <= old_n or old_n < 2:
+                continue
+            for pos in range(old_n, new_n):
+                for key, name in list(roof_swaps.items()):
+                    if key[index] == old_n - 1:
+                        new_key = (pos, key[1]) if index == 0 else (key[0], pos)
+                        roof_swaps[new_key] = name
+
+
 # Manual edits (swaps, balconies) the NEXT Generate should restore instead of reading them off
 # the building currently in the scene - how Load Preset rebuilds a saved building. Set and
 # cleared around a single generate call by presets.py, never left set between calls.
@@ -511,6 +558,14 @@ class PB_OT_generate_building(bpy.types.Operator):
             wall_swaps, roof_swaps, balcony_snapshots = _PENDING_STATE
         else:
             wall_swaps, roof_swaps, balcony_snapshots = _snapshot_building_state()
+            if previous_root is not None and 'pb_floors' in previous_root:
+                _repeat_last_rows_and_columns(
+                    wall_swaps, roof_swaps, balcony_snapshots,
+                    (previous_root.get('pb_size_x', props.size_x),
+                     previous_root.get('pb_size_y', props.size_y),
+                     previous_root['pb_floors']),
+                    props,
+                )
         _clear_existing_building()
 
         building_collection = bpy.data.collections.new(BUILDING_COLLECTION_NAME)
