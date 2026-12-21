@@ -1,4 +1,4 @@
-# ProcBuilder — Tutorial (v0.22.0)
+# ProcBuilder — Tutorial (v0.22.1)
 
 A Blender add-on that assembles a rectangular box-style building from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). 
 
@@ -188,9 +188,9 @@ When you change only Length or Width, existing blocks, including swaps and balco
 Two toggles in **Generate** (both on by default) control what the new slots get when the building grows.
 
 - **Repeat Last Row**: when **Floors** grows, the new floors copy the last middle floor, with its modules, swaps and balconies, instead of the default modules. The bottom and top floors stay as they are.
-- **Repeat Last Column**: when **Length** or **Width** grows, the new columns copy the last column along that wall in the same way. The end cell of the wall is not copied.
+- **Repeat Last Column**: when **Length** or **Width** grows, the new columns copy the last column along that wall in the same way, including the end cell. With corner modules the corner itself is never copied; the column before it is used.
 
-Turn a toggle off to get the default module of the style in new slots. Both work with the **+** / **-** buttons in the viewport and with a plain **Regenerate**. They need at least 3 floors (or 3 modules along the wall); with less there is no middle floor or column to copy.
+Turn a toggle off to get the default module of the style in new slots. Both work with the **+** / **-** buttons in the viewport and with a plain **Regenerate**. Rows need at least 3 floors (a middle floor to copy); columns need at least 2 modules along the wall.
 
 ### Automatic height for the bottom floor
 

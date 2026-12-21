@@ -442,8 +442,7 @@ def _repeat_last_rows_and_columns(wall_swaps, roof_swaps, balcony_snapshots, old
     """Fill the slots a size increase creates with a copy of the last existing row / column,
     so growing the building continues the pattern instead of dropping in default modules.
     `old` is (size_x, size_y, floors) of the building before this Generate. Only touches slots
-    that did not exist before, plus the old top floor / old end cell, whose band or role the
-    growth changes."""
+    that did not exist before, plus the old top floor, whose band the growth changes."""
     old_x, old_y, old_floors = old
 
     def balconies_of(match):
@@ -463,12 +462,16 @@ def _repeat_last_rows_and_columns(wall_swaps, roof_swaps, balcony_snapshots, old
 
     if props.repeat_last_column:
         for axis_sides, old_n, new_n in ((('S', 'N'), old_x, props.size_x), (('E', 'W'), old_y, props.size_y)):
-            if new_n <= old_n or old_n < 3:
+            if new_n <= old_n or old_n < 2:
                 continue
-            source = old_n - 2  # last column that is not an end cell
+            # the last column; with corner modules its end cell is a corner, so take the one before
+            source = old_n - 1
             sources = {k: v for k, v in wall_swaps.items() if k[1] in axis_sides and k[2] == source}
+            if not sources and old_n >= 3:
+                source = old_n - 2
+                sources = {k: v for k, v in wall_swaps.items() if k[1] in axis_sides and k[2] == source}
             extra_balconies = balconies_of(lambda b: b['side'] in axis_sides and b['local_pos'] == source)
-            for pos in range(old_n - 1, new_n - 1):
+            for pos in range(old_n, new_n):
                 for (floor, side, _p), value in sources.items():
                     wall_swaps[(floor, side, pos)] = value
                 for b in extra_balconies:
