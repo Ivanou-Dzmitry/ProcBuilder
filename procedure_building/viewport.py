@@ -1,4 +1,8 @@
+import math
+
 import bpy
+import gpu
+from gpu_extras.batch import batch_for_shader
 from bpy_extras.view3d_utils import location_3d_to_region_2d
 from mathutils import Matrix, Vector
 
@@ -99,12 +103,70 @@ def _project(context, point):
     return location_3d_to_region_2d(context.region, context.region_data, point)
 
 
-def _place(gizmo, xy, radius):
+def _place(gizmo, xy, radius, context=None):
+    """Put a button at a screen position; the radius is in pixels."""
     if xy is None:
         gizmo.hide = True
         return
     gizmo.hide = False
-    gizmo.matrix_basis = Matrix.Translation((xy[0], xy[1], 0.0)) @ Matrix.Scale(radius, 4)
+    gizmo.px = float(xy[0])
+    gizmo.py = float(xy[1])
+    gizmo.radius = float(radius)
+
+
+def _circle(cx, cy, r, segments=28):
+    return [(cx + math.cos(a) * r, cy + math.sin(a) * r)
+            for a in (i * 2.0 * math.pi / segments for i in range(segments))]
+
+
+class PB_GT_circle_button(bpy.types.Gizmo):
+    """Round pixel-sized button: the same size and click area in any view."""
+    bl_idname = "PB_GT_circle_button"
+
+    def setup(self):
+        self.px = 0.0
+        self.py = 0.0
+        self.radius = 14.0
+        self.symbol = 'PLUS'
+
+    def test_select(self, context, location):
+        dx = location[0] - self.px
+        dy = location[1] - self.py
+        return 0 if dx * dx + dy * dy <= (self.radius + 6.0) ** 2 else -1
+
+    def draw(self, context):
+        cx, cy, r = self.px, self.py, self.radius
+        hot = self.is_highlight
+        rgb = tuple(self.color)
+        shader = gpu.shader.from_builtin('UNIFORM_COLOR')
+        gpu.state.blend_set('ALPHA')
+
+        def fill(points, color, kind='TRI_FAN'):
+            batch = batch_for_shader(shader, kind, {"pos": points})
+            shader.bind()
+            shader.uniform_float("color", color)
+            batch.draw(shader)
+
+        scale = 1.12 if hot else 1.0
+        fill([(cx, cy)] + _circle(cx, cy, r * scale) + [(cx + r * scale, cy)],
+             rgb + (1.0 if hot else 0.85,))
+        gpu.state.line_width_set(1.5)
+        outline = _circle(cx, cy, r * scale)
+        fill(outline + [outline[0]], (0.0, 0.0, 0.0, 0.6), 'LINE_STRIP')
+        white = (1.0, 1.0, 1.0, 1.0)
+        k = r * 0.5
+        gpu.state.line_width_set(2.5)
+        if self.symbol == 'PLUS':
+            fill([(cx - k, cy), (cx + k, cy)], white, 'LINES')
+            fill([(cx, cy - k), (cx, cy + k)], white, 'LINES')
+        elif self.symbol == 'MINUS':
+            fill([(cx - k, cy), (cx + k, cy)], white, 'LINES')
+        else:
+            d = 1.0 if self.symbol == 'RIGHT' else -1.0
+            fill([(cx + d * k, cy), (cx - d * k * 0.7, cy + k), (cx - d * k * 0.7, cy - k)],
+                 white, 'TRIS')
+        gpu.state.line_width_set(1.0)
+        gpu.state.blend_set('NONE')
 
 
 class PB_GGT_controls(bpy.types.GizmoGroup):
@@ -123,16 +185,10 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
         )
 
     def _button(self, icon, color, radius, operator, **op_props):
-        gz = self.gizmos.new("GIZMO_GT_button_2d")
-        gz.icon = icon
-        gz.draw_options = {'BACKDROP', 'OUTLINE'}
+        gz = self.gizmos.new("PB_GT_circle_button")
+        gz.symbol = icon
         gz.color = color
-        gz.alpha = 0.8
-        gz.color_highlight = color
-        gz.alpha_highlight = 1.0
-        gz.scale_basis = 1.0
         gz.use_tooltip = True
-        gz.use_draw_scale = False
         target = gz.target_set_operator(operator)
         for key, value in op_props.items():
             setattr(target, key, value)
@@ -141,15 +197,15 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
     def setup(self, context):
         self.size_buttons = {}
         for axis in ('X', 'Y', 'Z'):
-            for delta, icon in ((1, 'ADD'), (-1, 'REMOVE')):
+            for delta, symbol in ((1, 'PLUS'), (-1, 'MINUS')):
                 self.size_buttons[(axis, delta)] = self._button(
-                    icon, AXIS_COLORS[axis], BUTTON_RADIUS, "pb.resize", axis=axis, delta=delta,
+                    symbol, AXIS_COLORS[axis], BUTTON_RADIUS, "pb.resize", axis=axis, delta=delta,
                 )
         self.arrow_prev = self._button(
-            'TRIA_LEFT', (0.9, 0.9, 0.9), ARROW_RADIUS, "pb.cycle_module", direction=-1,
+            'LEFT', (0.9, 0.9, 0.9), ARROW_RADIUS, "pb.cycle_module", direction=-1,
         )
         self.arrow_next = self._button(
-            'TRIA_RIGHT', (0.9, 0.9, 0.9), ARROW_RADIUS, "pb.cycle_module", direction=1,
+            'RIGHT', (0.9, 0.9, 0.9), ARROW_RADIUS, "pb.cycle_module", direction=1,
         )
 
     def draw_prepare(self, context):
@@ -175,7 +231,7 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
                 xy = _project(context, point)
                 for delta in (1, -1):
                     shifted = None if xy is None else (xy[0], xy[1] + delta * PAIR_GAP)
-                    _place(self.size_buttons[(axis, delta)], shifted, BUTTON_RADIUS)
+                    _place(self.size_buttons[(axis, delta)], shifted, BUTTON_RADIUS, context)
 
         obj = context.active_object
         show_arrows = (
@@ -197,11 +253,11 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
         center = (left + right) / 2.0
         half = abs(right.x - left.x) / 2.0
         reach = max(half + ARROW_RADIUS + 8.0, 40.0)
-        _place(self.arrow_prev, (center.x - reach, center.y), ARROW_RADIUS)
-        _place(self.arrow_next, (center.x + reach, center.y), ARROW_RADIUS)
+        _place(self.arrow_prev, (center.x - reach, center.y), ARROW_RADIUS, context)
+        _place(self.arrow_next, (center.x + reach, center.y), ARROW_RADIUS, context)
 
 
-classes = (PB_OT_resize, PB_OT_cycle_module, PB_GGT_controls)
+classes = (PB_OT_resize, PB_OT_cycle_module, PB_GT_circle_button, PB_GGT_controls)
 
 
 def register():
