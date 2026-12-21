@@ -28,10 +28,9 @@ It is made for **game development and prototyping**: fast results and light geom
 4. Press **Generate**. You can also click the **+** / **-** buttons around the house in the viewport (violet Length, green Width, blue Floors). Length and Width have buttons on both sides: the house grows on the side you click. Turn them off with **Viewport: Dimensions**. The panel shows the estimated triangle count before you press and the real one after.
 5. Change the numbers and press **Regenerate** to rebuild. Your manual swaps are kept where the slot still exists.
 
-![Viewport buttons: size +/- around the building, module arrows and name on the selected block](docs/images/viewport.webp)
-
-
 ### Change parts by hand
+
+![Viewport buttons: size +/- around the building, module arrows and name on the selected block](docs/images/viewport.webp)
 
 Click a block of the building. In **Edit Block**:
 
