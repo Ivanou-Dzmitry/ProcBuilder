@@ -11,7 +11,7 @@ It is made for **game development and prototyping**: fast results and light geom
 ## What you need
 
 - **Blender 5.2 or newer**
-- A **module library**: a `.blend` file with your wall modules (see [Modules](#what-is-a-module)). To try the add-on right away, download the example library `temp_modules_example.blend` from the [latest release](https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest).
+- A **module library**: a `.blend` file with your wall modules (see [Modules](#what-is-a-module)). To try the add-on right away, download an example library, `hirise-01-mod.blend` or `hru-01-mod.blend`, from the [latest release](https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest).
 
 ## Install
 
