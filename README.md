@@ -30,7 +30,9 @@ It is made for **game development and prototyping**: fast results and light geom
 6. Growing the house? **Repeat Last Row** / **Repeat Last Column** (on by default) make new floors and columns copy the last ones, with your swaps, instead of dropping in default modules.
 7. Need an L, T or U house? Pick it in **Type** (a side of 3+ modules is needed), then change the wings with the **wing depth** / **wing width** buttons in the viewport.
 
-![U-shaped house with wing depth and width buttons](docs/images/shapes.webp)
+| L | T | U |
+|---|---|---|
+| ![L-shaped house](docs/images/shape-l.webp) | ![T-shaped house](docs/images/shape-t.webp) | ![U-shaped house](docs/images/shape-u.webp) |
 
 ![Size buttons around the building, module arrows and name on the selected block](docs/images/viewport.webp)
 
