@@ -1,4 +1,4 @@
-# ProcBuilder — Tutorial (v0.22.4)
+# ProcBuilder — Tutorial (v0.23.0)
 
 A Blender add-on that assembles a box-style building (rectangle, L, T or U) from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). 
 
@@ -169,14 +169,14 @@ When **Floors** changes, the band for every floor is recalculated. For example, 
 
 ### Shape — L, T and U plans
 
-**Shape** sets the plan: the main rectangle (**Length** x **Width**) plus wings that stick out of one side. All corners are 90°, the walls simply butt together, so no corner modules are needed. Picking a shape rebuilds the house at once with 2 x 2 wings.
+**Type** sets the plan: the main rectangle (**Length** x **Width**) plus wings that stick out of one side. All corners are 90°, the walls simply butt together, so no corner modules are needed. Picking a shape rebuilds the house at once with 2 x 2 wings.
 
 - **Rect** — the plain box.
-- **L** — one wing at the end of a side (**West / East** or **South / North** picks the end).
+- **L** — one wing at the end of a side (**Wing at end**: West / East or South / North).
 - **T** — one wing in the middle of a side.
 - **U** — two wings at both ends of a side.
 
-**N / E / S / W** picks the side the wings stick out of (N is +Y, E is +X). The side must be at least **3 modules** long; if only the other direction is long enough, the side switches to it, and on a smaller house L, T and U are unavailable.
+**Orientation** (**N / E / S / W**) picks the side the wings stick out of (N is +Y, E is +X). The side must be at least **3 modules** long; if only the other direction is long enough, the side switches to it, and on a smaller house L, T and U are unavailable.
 
 **Wing Depth** has no upper limit. **Wing Width** is limited by the side: L up to side − 1, T up to side − 2, U up to (side − 1) / 2. Make the side longer to widen the wings.
 
