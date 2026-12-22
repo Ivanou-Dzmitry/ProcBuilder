@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-![ProcBuilder: a generated building and the add-on panel](docs/images/overview-v0222.webp)
+![ProcBuilder: a generated building and the add-on panel](docs/images/overview-v0231.webp)
 
 ProcBuilder is a free Blender add-on for **quickly assembling buildings from ready-made modules**. You pick a set of modules (walls, roof, balconies...), enter the size, press one button, and a whole building appears. Then you can swap any part by hand to get the look you want.
 

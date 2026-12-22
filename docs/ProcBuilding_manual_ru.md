@@ -8,7 +8,7 @@
 Версия аддона всегда видна в заголовке панели ("ProcBuilder vX.Y.Z") —
 удобно проверять, что переустановка реально подтянула новую версию.
 
-![ProcBuilder: собранное здание и панель аддона](images/overview-v0222.webp)
+![ProcBuilder: собранное здание и панель аддона](images/overview-v0231.webp)
 
 **Связанные проекты:** [ModuleModo](https://github.com/Ivanou-Dzmitry/ModuleModo) — генерирует низкополигональные стеновые модули, которые можно превратить в модули ProcBuilder; [ConstructionBuilder](https://github.com/Ivanou-Dzmitry/construction-builder) — строит каркас здания на стадии стройки.
 
