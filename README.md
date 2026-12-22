@@ -28,7 +28,7 @@ It is made for **game development and prototyping**: fast results and light geom
 4. Press **Generate**. You can also click the **+** / **-** buttons around the house in the viewport (violet Length, green Width, blue Floors). Length and Width have buttons on both sides: the house grows on the side you click. Turn them off with **Viewport: Dimensions**. The panel shows the estimated triangle count before you press and the real one after.
 5. Change the numbers and press **Regenerate** to rebuild. Your manual swaps are kept where the slot still exists.
 6. Growing the house? **Repeat Last Row** / **Repeat Last Column** (on by default) make new floors and columns copy the last ones, with your swaps, instead of dropping in default modules.
-7. Need an L, T or U house? Pick it in **Shape**, then use the orange **+** / **-** buttons in the viewport to grow or shrink its parts.
+7. Need an L, T or U house? Pick it in **Shape** (a side of 3+ modules is needed), then change the wings with the **wing depth** / **wing width** buttons in the viewport.
 
 ![Size buttons around the building, module arrows and name on the selected block](docs/images/viewport.webp)
 

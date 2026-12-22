@@ -169,16 +169,18 @@ When **Floors** changes, the band for every floor is recalculated. For example, 
 
 ### Shape — L, T and U plans
 
-**Shape** sets the plan of the building. All corners are 90°, and the walls simply butt together, so no corner modules are needed.
+**Shape** sets the plan: the main rectangle (**Length** x **Width**) plus wings that stick out of one side. All corners are 90°, the walls simply butt together, so no corner modules are needed. Picking a shape rebuilds the house at once with 2 x 2 wings.
 
-- **Rectangle** — the plain box.
-- **L** — one corner is cut out; **Corner** picks which (N is +Y, E is +X).
-- **T** — two corners are cut out on one **Side**.
-- **U** — a notch in the middle of one **Side**.
+- **Rect** — the plain box.
+- **L** — one wing at the end of a side (**West / East** or **South / North** picks the end).
+- **T** — one wing in the middle of a side.
+- **U** — two wings at both ends of a side.
 
-**Cut X** / **Cut Y** set the size of the cut-out in modules (for T: of each of the two). The cut is limited so the building stays in one piece; if it is too small for the shape, the panel says so and you get a rectangle.
+**N / E / S / W** picks the side the wings stick out of (N is +Y, E is +X). The side must be at least **3 modules** long; if only the other direction is long enough, the side switches to it, and on a smaller house L, T and U are unavailable.
 
-In the viewport, the orange **+** / **-** pairs on the walls around a cut-out grow and shrink that part of the house. Swaps and balconies move with their wall. **Fill Selected Side** fills only the wall plane of the selected block. **Use Corner Modules** is available for rectangles only.
+**Wing Depth** has no upper limit. **Wing Width** is limited by the side: L up to side − 1, T up to side − 2, U up to (side − 1) / 2. Make the side longer to widen the wings.
+
+In the viewport, orange **wing depth** and teal **wing width** buttons resize the wings; a button that cannot do anything is hidden. The Length / Width button on the wing side is hidden too: grow the main part from the other side. Swaps and balconies move with their wall, and with **Repeat Last Column** on, new wing blocks copy their neighbours. **Fill Selected Side** fills only the wall plane of the selected block. **Use Corner Modules** works on rectangles only.
 
 ### Extend X / Extend Y — control where the building grows
 

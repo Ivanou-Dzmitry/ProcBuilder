@@ -117,31 +117,30 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
         description="Plan of the building. All corners are 90 degrees",
         items=[
             ('RECT', "Rectangle", "Plain box"),
-            ('L', "L", "Rectangle with one corner cut out"),
-            ('T', "T", "Rectangle with two corners cut out on one side"),
-            ('U', "U", "Rectangle with a notch in the middle of one side"),
+            ('L', "L", "One wing at the end of a side"),
+            ('T', "T", "One wing in the middle of a side"),
+            ('U', "U", "Two wings at both ends of a side"),
         ],
         default='RECT',
     )
-    cut_corner: bpy.props.EnumProperty(
-        name="Corner",
-        description="Which corner the L shape cuts out (N is +Y, E is +X)",
-        items=[('NE', "North-East", ""), ('NW', "North-West", ""),
-               ('SE', "South-East", ""), ('SW', "South-West", "")],
-        default='NE',
-    )
-    cut_side: bpy.props.EnumProperty(
+    wing_side: bpy.props.EnumProperty(
         name="Side",
-        description="Which side the T or U cut-outs are on (N is +Y, E is +X)",
+        description="The side the wings stick out of (N is +Y, E is +X)",
         items=[('N', "North", ""), ('E', "East", ""), ('S', "South", ""), ('W', "West", "")],
         default='S',
     )
-    cut_x: bpy.props.IntProperty(
-        name="Cut X", description="Size of the cut-out along Length, in modules (for T: each corner)",
-        default=1, min=1)
-    cut_y: bpy.props.IntProperty(
-        name="Cut Y", description="Size of the cut-out along Width, in modules (for T: each corner)",
-        default=1, min=1)
+    wing_end: bpy.props.EnumProperty(
+        name="End",
+        description="Which end of the side the L wing is on",
+        items=[('START', "West / South", ""), ('END', "East / North", "")],
+        default='END',
+    )
+    wing_width: bpy.props.IntProperty(
+        name="Wing Width", description="Width of each wing, in modules (limited by the side's length)",
+        default=2, min=1)
+    wing_depth: bpy.props.IntProperty(
+        name="Wing Depth", description="How far the wings stick out, in modules",
+        default=2, min=1)
     repeat_last_row: bpy.props.BoolProperty(
         name="Repeat Last Row",
         description="When Floors grows, the new floors copy the last middle floor "

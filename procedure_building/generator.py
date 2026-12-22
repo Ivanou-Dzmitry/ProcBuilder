@@ -271,10 +271,7 @@ def _can_use_corners(props):
     built from straight walls only."""
     return (
         props.use_corner_modules and props.size_x >= 2 and props.size_y >= 2
-        and not footprint.is_shaped(
-            props.shape, props.size_x, props.size_y, props.cut_x, props.cut_y,
-            props.cut_corner, props.cut_side,
-        )
+        and not footprint.is_shaped(props)
     )
 
 
@@ -744,28 +741,25 @@ class PB_OT_generate_building(bpy.types.Operator):
                      footprint.logical(v, props.size_y, props.extend_y))
                     for u, v in footprint.cells(props)
                 }
-                for i in range(props.size_x):
-                    for j in range(props.size_y):
-                        if (i, j) not in occupied:
-                            continue
-                        roof_collection = _resolve_collection(
-                            library, filepath, default_roof_collection, roof_swaps.get((i, j)), lost_modules,
-                        )
-                        anchor3d = _roof_anchor(roof_collection)
-                        location, rotation_euler = _roof_cell_transform(
-                            i, j, anchor3d, roof_z, props.module_size, grain_deg,
-                            props.size_x, props.size_y, props.extend_x, props.extend_y,
-                        )
-                        _make_instance(
-                            f"PB_roof_{roof_index}",
-                            roof_collection,
-                            location,
-                            rotation_euler,
-                            root,
-                            building_collection,
-                            {'pb_role': 'roof', 'pb_band': 'roof', 'pb_grid_i': i, 'pb_grid_j': j},
-                        )
-                        roof_index += 1
+                for i, j in sorted(occupied):
+                    roof_collection = _resolve_collection(
+                        library, filepath, default_roof_collection, roof_swaps.get((i, j)), lost_modules,
+                    )
+                    anchor3d = _roof_anchor(roof_collection)
+                    location, rotation_euler = _roof_cell_transform(
+                        i, j, anchor3d, roof_z, props.module_size, grain_deg,
+                        props.size_x, props.size_y, props.extend_x, props.extend_y,
+                    )
+                    _make_instance(
+                        f"PB_roof_{roof_index}",
+                        roof_collection,
+                        location,
+                        rotation_euler,
+                        root,
+                        building_collection,
+                        {'pb_role': 'roof', 'pb_band': 'roof', 'pb_grid_i': i, 'pb_grid_j': j},
+                    )
+                    roof_index += 1
 
         if missing_bands:
             self.report(

@@ -16,7 +16,7 @@ SETTING_KEYS = (
     'library_path', 'style', 'size_x', 'size_y', 'floors', 'extend_x', 'extend_y',
     'module_size', 'module_height', 'include_underground', 'underground_height',
     'include_roof', 'roof_grain', 'use_corner_modules',
-    'shape', 'cut_corner', 'cut_side', 'cut_x', 'cut_y',
+    'shape', 'wing_side', 'wing_end', 'wing_width', 'wing_depth',
 )
 
 

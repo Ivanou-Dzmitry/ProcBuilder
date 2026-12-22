@@ -16,6 +16,32 @@ class PB_PT_main(bpy.types.Panel):
     bl_region_type = 'UI'
     bl_category = "ProcBuilder"
 
+    def _draw_shape(self, col, props):
+        row = col.row(align=True)
+        for shape, label in (('RECT', "Rect"), ('L', "L"), ('T', "T"), ('U', "U")):
+            sub = row.row(align=True)
+            sub.enabled = shape == 'RECT' or footprint.fits(props, 'N') or footprint.fits(props, 'E')
+            sub.operator("pb.set_shape", text=label, depress=props.shape == shape).shape = shape
+        if not (footprint.fits(props, 'N') or footprint.fits(props, 'E')):
+            col.label(text=f"L / T / U need a side of {footprint.MIN_SIDE}+ modules", icon='INFO')
+        if props.shape == 'RECT':
+            return
+        row = col.row(align=True)
+        for side in 'NESW':
+            sub = row.row(align=True)
+            sub.enabled = footprint.fits(props, side)
+            sub.operator("pb.set_shape", text=side, depress=props.wing_side == side).side = side
+        if props.shape == 'L':
+            names = ("West", "East") if props.wing_side in 'NS' else ("South", "North")
+            row = col.row(align=True)
+            for end, label in zip(('START', 'END'), names):
+                row.operator("pb.set_shape", text=label, depress=props.wing_end == end).end = end
+        row = col.row(align=True)
+        row.prop(props, "wing_width")
+        row.prop(props, "wing_depth")
+        if not footprint.fits(props):
+            col.label(text="This side is too short for wings", icon='ERROR')
+
     def draw(self, context):
         layout = self.layout
         props = context.scene.pb_props
@@ -35,17 +61,7 @@ class PB_PT_main(bpy.types.Panel):
             row = split.row(align=True)
             row.prop(props, "extend_x", text="")
             row.prop(props, "extend_y", text="")
-            box.prop(props, "shape")
-            if props.shape != 'RECT':
-                box.prop(props, "cut_corner" if props.shape == 'L' else "cut_side")
-                row = box.row(align=True)
-                row.prop(props, "cut_x")
-                row.prop(props, "cut_y")
-                if not footprint.is_shaped(
-                    props.shape, props.size_x, props.size_y, props.cut_x, props.cut_y,
-                    props.cut_corner, props.cut_side,
-                ):
-                    box.label(text="Too small for this shape", icon='ERROR')
+            self._draw_shape(box.column(align=True), props)
             row = box.row(align=True)
             row.prop(props, "module_size")
             row.prop(props, "module_height")
