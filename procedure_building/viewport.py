@@ -45,17 +45,20 @@ def _building_objects(role):
     return [o for o in building.objects if o.get('pb_role') == role and 'pb_local_pos' in o]
 
 
-def _follow_walls(old_walls, new_walls):
-    """Swaps and balconies of a wall that moves in or out (a wing growing) follow it: same
-    side, same position along it, another distance. Returns the (side, local_pos) slots that
-    are brand new."""
+def _follow_walls(old_walls, new_walls, repeat):
+    """Swaps and balconies of a wall that moves in or out (a wing growing deeper) follow it:
+    same side, same position along it, another distance. With `repeat`, a block that instead
+    joins a wall that stays put (a wing getting wider) is treated as new, so it matches its
+    new neighbours rather than bringing the module of the wall it left. Returns the
+    (side, local_pos) slots to fill from the neighbours."""
     old = {(side, pos) for _i, _j, side, pos in old_walls}
     new = {(side, pos) for _i, _j, side, pos in new_walls}
+    standing = {(side, footprint.out_of(pos)) for side, pos in old & new}
     moves = {}
     for side, pos in old - new:
         targets = [p for s, p in new - old
                    if s == side and footprint.along_of(p) == footprint.along_of(pos)]
-        if len(targets) == 1:
+        if len(targets) == 1 and not (repeat and (side, footprint.out_of(targets[0])) in standing):
             moves[(side, pos)] = targets[0]
     for obj in _building_objects('wall') + _building_objects('balcony'):
         target = moves.get((obj.get('pb_side'), obj['pb_local_pos']))
@@ -98,7 +101,7 @@ def _repeat_into(fresh):
 
 def _rebuild_following(props, old_walls):
     """Generate after a shape change, carrying edits over to moved and new walls."""
-    fresh = _follow_walls(old_walls, footprint.walls(props))
+    fresh = _follow_walls(old_walls, footprint.walls(props), props.repeat_last_column)
     result = bpy.ops.pb.generate_building()
     if 'FINISHED' in result and props.repeat_last_column:
         _repeat_into(fresh)
@@ -220,7 +223,7 @@ class PB_OT_resize(bpy.types.Operator):
         old_walls = footprint.walls(props)  # after any mirroring above
         setattr(props, attr, value)
         if footprint.is_shaped(props):
-            fresh = _follow_walls(old_walls, footprint.walls(props))
+            fresh = _follow_walls(old_walls, footprint.walls(props), props.repeat_last_column)
             result = bpy.ops.pb.generate_building()
             # Length/Width/Floors have their own repeat in the generator; only the walls
             # next to a moving wing are left for this one.
