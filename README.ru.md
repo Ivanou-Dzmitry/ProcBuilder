@@ -15,7 +15,7 @@ ProcBuilder — бесплатный аддон для Blender, который *
 
 ## Установка
 
-1. Скачайте `procedure_building.zip` из [последнего релиза](https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest). Архив не распаковывайте.
+1. Скачайте `procedure_building-<version>.zip` из [последнего релиза](https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest). Архив не распаковывайте.
 2. В Blender откройте **Edit > Preferences > Get Extensions**, нажмите на меню-стрелку в правом верхнем углу и выберите **Install from Disk**, затем укажите zip.
 3. Убедитесь, что **ProcBuilder** включён.
 4. В 3D Viewport нажмите **N** и откройте вкладку **ProcBuilder**.

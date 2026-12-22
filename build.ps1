@@ -3,7 +3,10 @@ $ErrorActionPreference = "Stop"
 
 $root = $PSScriptRoot
 $distDir = Join-Path $root "dist"
-$zipPath = Join-Path $distDir "procedure_building.zip"
+$manifest = Get-Content (Join-Path $root "procedure_building\blender_manifest.toml") -Raw
+$version = [regex]::Match($manifest, '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+if (-not $version) { throw "No version in blender_manifest.toml" }
+$zipPath = Join-Path $distDir "procedure_building-$version.zip"
 
 New-Item -ItemType Directory -Force -Path $distDir | Out-Null
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }

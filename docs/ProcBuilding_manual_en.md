@@ -12,8 +12,8 @@ The add-on version is always shown in the panel header (`ProcBuilder vX.Y.Z`), m
 
 ## 1. Installation
 
-1. Build the archive or use the existing `dist\procedure_building.zip`
-2. In Blender, select **Edit → Preferences → Get Extensions → Install from Disk** and select `procedure_building.zip`.
+1. Build the archive or use the existing `dist\procedure_building-<version>.zip`
+2. In Blender, select **Edit → Preferences → Get Extensions → Install from Disk** and select `procedure_building-<version>.zip`.
 3. Enable the **ProcBuilder** add-on if it is not enabled automatically.
 4. Open **3D Viewport → N-panel (right side) → ProcBuilder**.
 

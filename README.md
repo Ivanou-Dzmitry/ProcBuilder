@@ -15,7 +15,7 @@ It is made for **game development and prototyping**: fast results and light geom
 
 ## Install
 
-1. Download `procedure_building.zip` from the [latest release](https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest). Do not unzip it.
+1. Download `procedure_building-<version>.zip` from the [latest release](https://github.com/Ivanou-Dzmitry/ProcBuilder/releases/latest). Do not unzip it.
 2. In Blender open **Edit > Preferences > Get Extensions**, click the arrow menu in the top-right corner and choose **Install from Disk**, then select the zip.
 3. Make sure **ProcBuilder** is enabled.
 4. In the 3D Viewport press **N** and open the **ProcBuilder** tab.

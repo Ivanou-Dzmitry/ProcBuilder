@@ -16,9 +16,9 @@
 
 ## 1. Установка
 
-1. Собрать архив (или взять готовый `dist\procedure_building.zip`)
+1. Собрать архив (или взять готовый `dist\procedure_building-<version>.zip`)
 2. В Blender: **Edit → Preferences → Get Extensions** → **Install from
-   Disk** → выбрать `procedure_building.zip`.
+   Disk** → выбрать `procedure_building-<version>.zip`.
 3. Включить галочку у аддона **ProcBuilder**, если не включился сам.
 4. **3D Viewport → N-панель (справа) → вкладка "ProcBuilder"**.
 
