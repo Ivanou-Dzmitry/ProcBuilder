@@ -13,6 +13,31 @@ def get_style_items(self, context):
     return [(name, name, '') for name in sorted(styles.keys())]
 
 
+def fit_module_size(self, context):
+    """A newly chosen library or style may be built on another grid: take Module Size and
+    Module Height from its wall module, so the next build lines up."""
+    from . import generator, library
+
+    filepath = bpy.path.abspath(self.library_path) if self.library_path else ""
+    styles = library.scan_library(filepath)
+    if not styles:
+        return
+    if self.style not in styles:
+        self.style = sorted(styles)[0]  # runs this again with a style that exists
+        return
+    bands = styles[self.style]
+    name = bands.get('middle') or bands.get('bottom') or bands.get('top')
+    collection = library.ensure_collection_linked(filepath, name) if name else None
+    bounds = generator._collection_bounds(collection) if collection else None
+    if bounds is None:
+        return
+    size = bounds[1] - bounds[0]
+    if size.x > 0.01:
+        self.module_size = round(size.x, 3)
+    if size.z > 0.01:
+        self.module_height = round(size.z, 3)
+
+
 def get_swap_style_items(self, context):
     from . import generator, library
 
@@ -48,9 +73,10 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
         name="Library",
         description="Blend file containing PB_<band>_<Style> module collections",
         subtype='FILE_PATH',
+        update=fit_module_size,
     )
     style: bpy.props.EnumProperty(name="Style", description="Which set of modules from the library the house is built from",
-        items=get_style_items)
+        items=get_style_items, update=fit_module_size)
     size_x: bpy.props.IntProperty(
         name="Length", description="Length in modules", default=3, min=1)
     size_y: bpy.props.IntProperty(

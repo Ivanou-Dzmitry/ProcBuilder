@@ -532,8 +532,18 @@ class PB_OT_generate_building(bpy.types.Operator):
         previous_verts = previous_root.get('pb_last_verts') if previous_root else None
         previous_location = previous_root.location.copy() if previous_root else None
 
+        # Another library or style is another set of modules: build from scratch, as the first
+        # time, rather than carrying over blocks of the old set.
+        new_module_set = previous_root is not None and (
+            previous_root.get('pb_style') != props.style
+            or not library.same_file(previous_root.get('pb_library_path', ""), props.library_path)
+        )
+
         if _PENDING_STATE is not None:
             wall_swaps, roof_swaps, balcony_snapshots = _PENDING_STATE
+        elif new_module_set:
+            wall_swaps, roof_swaps, balcony_snapshots = {}, {}, []
+            previous_location = None
         else:
             wall_swaps, roof_swaps, balcony_snapshots = _snapshot_building_state()
             if previous_root is not None and 'pb_floors' in previous_root:

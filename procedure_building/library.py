@@ -1,3 +1,5 @@
+import os
+
 import bpy
 
 BANDS = (
@@ -30,15 +32,28 @@ def scan_library(filepath):
     return styles
 
 
+def same_file(a, b):
+    """Whether two paths (possibly '//' relative to the .blend) name the same file."""
+    def norm(path):
+        return os.path.normcase(os.path.abspath(bpy.path.abspath(path))) if path else ""
+
+    return norm(a) == norm(b)
+
+
 def ensure_collection_linked(filepath, collection_name):
     """Return the named collection, linking it from filepath if it isn't already linked.
 
     Returns None when the module can't be found. That includes a module that was deleted or
     renamed in the library after the .blend was saved: Blender keeps a "missing" placeholder
     for it, and instancing that would leave an invisible block with no warning."""
-    existing = bpy.data.collections.get(collection_name)
-    if existing is not None and existing.library is not None and not existing.is_missing:
-        return existing
+    # Two libraries may use the same module names, so the name alone is not enough: a module
+    # already linked from a previously chosen library must not be picked up again.
+    for existing in bpy.data.collections:
+        if (
+            existing.name == collection_name and existing.library is not None
+            and not existing.is_missing and same_file(existing.library.filepath, filepath)
+        ):
+            return existing
 
     with bpy.data.libraries.load(filepath, link=True) as (data_from, data_to):
         if collection_name not in data_from.collections:
