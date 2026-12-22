@@ -1,5 +1,7 @@
 import bpy
 
+from . import footprint
+
 
 def _library_filepath(context):
     props = context.scene.pb_props
@@ -95,9 +97,11 @@ class PB_OT_fill_side(bpy.types.Operator):
             return {'CANCELLED'}
 
         side = obj['pb_side']
+        inset = footprint.inset_of(obj.get('pb_local_pos', 0))  # L/T/U: only this wall plane
         targets = [
             o for o in bpy.data.objects
             if o.get('pb_role') == 'wall' and o.get('pb_side') == side
+            and footprint.inset_of(o.get('pb_local_pos', 0)) == inset
         ]
 
         missing_bands = set()

@@ -7,6 +7,7 @@ from gpu_extras.batch import batch_for_shader
 from bpy_extras.view3d_utils import location_3d_to_region_2d
 from mathutils import Matrix, Vector
 
+from . import footprint
 from . import generator as pb_generator
 
 AXIS_NAMES = {'X': "Length", 'Y': "Width", 'Z': "Floors"}
@@ -15,6 +16,10 @@ AXIS_COLORS = {'X': (0.66, 0.46, 0.90), 'Y': (0.55, 0.74, 0.32), 'Z': (0.36, 0.5
 
 BUTTON_RADIUS = 26.0
 PAIR_GAP = 64.0  # px between the "+" and "-" of one axis
+CUT_RADIUS = 20.0
+CUT_GAP = 46.0
+CUT_COLOR = (0.93, 0.62, 0.22)
+MAX_CUT_EDGES = 6  # U has 2 X walls + 1 Y wall, T has 2 cut-outs with 2 walls each
 ARROW_RADIUS = 30.0
 
 
@@ -28,9 +33,61 @@ def _mirror_slots(axis, count):
     for obj in building.objects:
         role = obj.get('pb_role')
         if role in ('wall', 'balcony') and obj.get('pb_side') in sides and 'pb_local_pos' in obj:
-            obj['pb_local_pos'] = count - 1 - obj['pb_local_pos']
+            pos = obj['pb_local_pos']  # keep the wall's setback, mirror its position
+            obj['pb_local_pos'] = pos + count - 1 - 2 * footprint.along_of(pos)
         elif role == 'roof' and grid_key in obj:
             obj[grid_key] = count - 1 - obj[grid_key]
+
+
+def _follow_walls(old_walls, new_walls):
+    """Swaps and balconies of a wall that moves in or out (a wing growing, a centred notch
+    shifting) follow it: same side, same position along it, another setback."""
+    building = bpy.data.collections.get(pb_generator.BUILDING_COLLECTION_NAME)
+    if building is None:
+        return
+    old = {(side, pos) for _i, _j, side, pos in old_walls}
+    new = {(side, pos) for _i, _j, side, pos in new_walls}
+    moves = {}
+    for side, pos in old - new:
+        targets = [p for s, p in new - old
+                   if s == side and footprint.along_of(p) == footprint.along_of(pos)]
+        if len(targets) == 1:
+            moves[(side, pos)] = targets[0]
+    for obj in building.objects:
+        if obj.get('pb_role') in ('wall', 'balcony') and 'pb_local_pos' in obj:
+            target = moves.get((obj.get('pb_side'), obj['pb_local_pos']))
+            if target is not None:
+                obj['pb_local_pos'] = target
+
+
+class PB_OT_resize_cut(bpy.types.Operator):
+    bl_idname = "pb.resize_cut"
+    bl_label = "Grow or Shrink Wing"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    axis: bpy.props.EnumProperty(items=[('X', "Length", ""), ('Y', "Width", "")], default='X')
+    delta: bpy.props.IntProperty(default=1)  # of the building, so the cut changes by -delta
+
+    @classmethod
+    def description(cls, context, properties):
+        verb = "Add a module to" if properties.delta > 0 else "Remove a module from"
+        return f"{verb} this part ({AXIS_NAMES[properties.axis]}), then rebuild"
+
+    def execute(self, context):
+        props = context.scene.pb_props
+        attr = 'cut_x' if self.axis == 'X' else 'cut_y'
+        current = footprint.cut_size(props, self.axis)
+        if not current:
+            return {'CANCELLED'}
+        old_walls = footprint.walls(props)
+        stored = getattr(props, attr)
+        setattr(props, attr, max(1, current - self.delta))
+        if footprint.cut_size(props, self.axis) == current:
+            setattr(props, attr, stored)
+            self.report({'INFO'}, "This part cannot get any bigger or smaller here")
+            return {'CANCELLED'}
+        _follow_walls(old_walls, footprint.walls(props))
+        return bpy.ops.pb.generate_building()
 
 
 class PB_OT_resize(bpy.types.Operator):
@@ -76,7 +133,9 @@ class PB_OT_resize(bpy.types.Operator):
             new_fixed = edge(getattr(props, ext_attr), value * props.module_size)
             shift = (0 if self.axis == 'X' else 1, old_fixed - new_fixed)
 
+        old_walls = footprint.walls(props)  # after any mirroring above
         setattr(props, attr, value)
+        _follow_walls(old_walls, footprint.walls(props))
         result = bpy.ops.pb.generate_building()
         if shift is not None and 'FINISHED' in result:
             root = bpy.data.objects.get(pb_generator.BUILDING_ROOT_NAME)
@@ -276,12 +335,41 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
                     symbol, AXIS_COLORS[axis], BUTTON_RADIUS, "pb.resize",
                     axis=axis, delta=delta, side=side,
                 )
+        self.cut_buttons = [
+            {
+                (axis, delta): self._button(
+                    symbol, CUT_COLOR, CUT_RADIUS, "pb.resize_cut", axis=axis, delta=delta,
+                )
+                for axis in ('X', 'Y') for delta, symbol in ((1, 'PLUS'), (-1, 'MINUS'))
+            }
+            for _ in range(MAX_CUT_EDGES)
+        ]
         self.arrow_prev = self._button(
             'LEFT', (0.9, 0.9, 0.9), ARROW_RADIUS, "pb.cycle_module", direction=-1,
         )
         self.arrow_next = self._button(
             'RIGHT', (0.9, 0.9, 0.9), ARROW_RADIUS, "pb.cycle_module", direction=1,
         )
+
+    def _place_cut_buttons(self, context, props, bounds):
+        """A +/- pair on every wall that borders a cut-out of an L, T or U building."""
+        for buttons in self.cut_buttons:
+            for gz in buttons.values():
+                gz.hide = True
+        root = bpy.data.objects.get(pb_generator.BUILDING_ROOT_NAME)
+        if bounds is None or root is None or not props.show_size_controls:
+            return
+        ms = props.module_size
+        x0 = pb_generator._axis_near(props.extend_x, props.size_x * ms)
+        y0 = pb_generator._axis_near(props.extend_y, props.size_y * ms)
+        zmid = bounds[4] + (bounds[5] - bounds[4]) * 0.35
+        for buttons, (axis, _side, _inset, u, v) in zip(self.cut_buttons, footprint.inner_edges(props)):
+            point = root.matrix_world @ Vector((x0 + u * ms, y0 + v * ms, 0.0))
+            point.z = zmid
+            xy = _project(context, point)
+            for delta in (1, -1):
+                shifted = None if xy is None else (xy[0], xy[1] + delta * CUT_GAP / 2.0)
+                _place(buttons[(axis, delta)], shifted, CUT_RADIUS, context)
 
     def draw_prepare(self, context):
         props = context.scene.pb_props
@@ -307,6 +395,8 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
                 for delta in (1, -1):
                     shifted = None if xy is None else (xy[0], xy[1] + delta * PAIR_GAP / 2.0)
                     _place(self.size_buttons[key + (delta,)], shifted, BUTTON_RADIUS, context)
+
+        self._place_cut_buttons(context, props, bounds)
 
         obj = context.active_object
         show_arrows = (
@@ -336,7 +426,7 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
         self.arrow_next.label_y = center.y + ARROW_RADIUS * 2.0
 
 
-classes = (PB_OT_resize, PB_OT_cycle_module, PB_GT_circle_button, PB_GGT_controls)
+classes = (PB_OT_resize, PB_OT_resize_cut, PB_OT_cycle_module, PB_GT_circle_button, PB_GGT_controls)
 
 
 def register():

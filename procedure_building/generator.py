@@ -3,6 +3,8 @@ import math
 import bpy
 from mathutils import Matrix, Vector
 
+from . import footprint
+
 BUILDING_COLLECTION_NAME = "Building"
 BUILDING_ROOT_NAME = "Building"
 
@@ -219,16 +221,11 @@ def _axis_far(extend, total):
 def _cell_location(i, j, side, size_x, size_y, anchor, z, module_size, extend_x, extend_y):
     """World location for a perimeter-cell instance so its front face and width-center
     land exactly on the grid, no matter where the module's own origin is."""
-    total_x = size_x * module_size
-    total_y = size_y * module_size
-    if side == 'S':
-        target = (_axis_along(i, module_size, extend_x, total_x), _axis_near(extend_y, total_y))
-    elif side == 'N':
-        target = (_axis_along(i, module_size, extend_x, total_x), _axis_far(extend_y, total_y))
-    elif side == 'E':
-        target = (_axis_far(extend_x, total_x), _axis_along(j, module_size, extend_y, total_y))
-    else:  # 'W'
-        target = (_axis_near(extend_x, total_x), _axis_along(j, module_size, extend_y, total_y))
+    x = _axis_along(i, module_size, extend_x, size_x * module_size)
+    y = _axis_along(j, module_size, extend_y, size_y * module_size)
+    half = module_size / 2.0
+    offset_x, offset_y = {'S': (0.0, -half), 'N': (0.0, half), 'E': (half, 0.0), 'W': (-half, 0.0)}[side]
+    target = (x + offset_x, y + offset_y)
 
     anchor_x, anchor_y = _rotate_xy(anchor[0], anchor[1], SIDE_ROTATION[side])
     return (target[0] - anchor_x, target[1] - anchor_y, z)
@@ -244,36 +241,6 @@ def _floor_z_positions(floors, module_height, bottom_height):
         z_positions.append(z)
         z += bottom_height if floor_index == 0 else module_height
     return z_positions
-
-
-def _perimeter_walk(size_x, size_y):
-    """Four independent wall runs (S/E/N/W), each spanning its FULL length including the
-    corner cells. Corner cells get two modules (one per side meeting there) so both exterior
-    faces of the corner are covered - with flat/thin modules the two just meet at an edge,
-    unlike a single-module-per-corner walk which leaves one face of every corner open."""
-    for i in range(size_x):
-        yield (i, 0, 'S')
-    for j in range(size_y):
-        yield (size_x - 1, j, 'E')
-    for i in range(size_x - 1, -1, -1):
-        yield (i, size_y - 1, 'N')
-    for j in range(size_y - 1, -1, -1):
-        yield (0, j, 'W')
-
-
-def _perimeter_walk_no_corners(size_x, size_y):
-    """Same four wall runs as _perimeter_walk, but excluding the 4 corner cells - for a band
-    that places a dedicated corner module there instead. i/j values are unchanged from the
-    full walk (just the two end cells of each run are skipped), so local_pos stays the same
-    for every cell that's still a straight run, whether or not corners are in use."""
-    for i in range(1, size_x - 1):
-        yield (i, 0, 'S')
-    for j in range(1, size_y - 1):
-        yield (size_x - 1, j, 'E')
-    for i in range(size_x - 2, 0, -1):
-        yield (i, size_y - 1, 'N')
-    for j in range(size_y - 2, 0, -1):
-        yield (0, j, 'W')
 
 
 def _corner_anchor(collection):
@@ -299,13 +266,16 @@ def _corner_location(corner_id, size_x, size_y, module_size, extend_x, extend_y,
     return (x - anchor_x, y - anchor_y, z)
 
 
-def _local_pos(i, j, side):
-    """A cell's position ALONG its own side (S/N run along X -> i; E/W run along Y -> j).
-    Stable across Length/Width changes, unlike the sequential perimeter-walk index, which
-    depends on the total size and so shifts which physical cell a given index refers to
-    whenever size_x/size_y change - e.g. index 12 might be the south wall at one size and
-    the east wall at another. (side, local_pos) is what swap-preservation keys off instead."""
-    return i if side in ('S', 'N') else j
+def _can_use_corners(props):
+    """Corner modules only cover the four corners of a plain rectangle; L/T/U shapes are
+    built from straight walls only."""
+    return (
+        props.use_corner_modules and props.size_x >= 2 and props.size_y >= 2
+        and not footprint.is_shaped(
+            props.shape, props.size_x, props.size_y, props.cut_x, props.cut_y,
+            props.cut_corner, props.cut_side,
+        )
+    )
 
 
 def _band_for_floor(floor_index, floors):
@@ -361,8 +331,8 @@ def estimate_stats(props):
     if not band_map or 'bottom' not in band_map:
         return None
 
-    wall_cells_per_floor = 2 * (props.size_x + props.size_y)
-    can_use_corners = props.use_corner_modules and props.size_x >= 2 and props.size_y >= 2
+    wall_cells_per_floor = len(footprint.walls(props))
+    can_use_corners = _can_use_corners(props)
     band_counts = {}
     if props.include_underground and 'underground' in band_map:
         band_counts['underground'] = band_counts.get('underground', 0) + wall_cells_per_floor
@@ -378,7 +348,7 @@ def estimate_stats(props):
         else:
             band_counts[straight_key] = band_counts.get(straight_key, 0) + wall_cells_per_floor
     if props.include_roof and 'roof' in band_map:
-        band_counts['roof'] = band_counts.get('roof', 0) + props.size_x * props.size_y
+        band_counts['roof'] = band_counts.get('roof', 0) + len(footprint.cells(props))
 
     total_tris = 0
     total_verts = 0
@@ -466,17 +436,25 @@ def _repeat_last_rows_and_columns(wall_swaps, roof_swaps, balcony_snapshots, old
                 continue
             # the last column; with corner modules its end cell is a corner, so take the one before
             source = old_n - 1
-            sources = {k: v for k, v in wall_swaps.items() if k[1] in axis_sides and k[2] == source}
+            def column(k):
+                return {
+                    key: v for key, v in wall_swaps.items()
+                    if key[1] in axis_sides and footprint.along_of(key[2]) == k
+                }
+
+            sources = column(source)
             if not sources and old_n >= 3:
                 source = old_n - 2
-                sources = {k: v for k, v in wall_swaps.items() if k[1] in axis_sides and k[2] == source}
-            extra_balconies = balconies_of(lambda b: b['side'] in axis_sides and b['local_pos'] == source)
+                sources = column(source)
+            extra_balconies = balconies_of(
+                lambda b: b['side'] in axis_sides and footprint.along_of(b['local_pos']) == source
+            )
             for pos in range(old_n, new_n):
-                for (floor, side, _p), value in sources.items():
-                    wall_swaps[(floor, side, pos)] = value
+                for (floor, side, p), value in sources.items():
+                    wall_swaps[(floor, side, pos + p - source)] = value
                 for b in extra_balconies:
                     b = dict(b)
-                    b['local_pos'] = pos
+                    b['local_pos'] = pos + b['local_pos'] - source
                     balcony_snapshots.append(b)
         for (new_n, old_n, index) in ((props.size_x, old_x, 0), (props.size_y, old_y, 1)):
             if new_n <= old_n or old_n < 2:
@@ -584,9 +562,13 @@ class PB_OT_generate_building(bpy.types.Operator):
             root.location = previous_location  # keep where the building was moved to
         building_collection.objects.link(root)
 
-        perimeter_cells = list(_perimeter_walk(props.size_x, props.size_y))
-        can_use_corners = props.use_corner_modules and props.size_x >= 2 and props.size_y >= 2
-        no_corner_cells = list(_perimeter_walk_no_corners(props.size_x, props.size_y)) if can_use_corners else perimeter_cells
+        perimeter_cells = footprint.walls(props)
+        can_use_corners = _can_use_corners(props)
+        # the two end cells of every run are taken by the corner modules
+        ends = {'S': props.size_x - 1, 'N': props.size_x - 1, 'E': props.size_y - 1, 'W': props.size_y - 1}
+        no_corner_cells = [
+            cell for cell in perimeter_cells if 0 < cell[3] < ends[cell[2]]
+        ] if can_use_corners else perimeter_cells
         missing_bands = set()
         lost_modules = set()
         wall_by_slot = {}
@@ -668,8 +650,7 @@ class PB_OT_generate_building(bpy.types.Operator):
                     )
                     wall_by_slot[slot_key] = obj
 
-            for perimeter_index, (i, j, side) in enumerate(cells):
-                local_pos = _local_pos(i, j, side)
+            for perimeter_index, (i, j, side, local_pos) in enumerate(cells):
                 slot_key = (floor_index, side, local_pos)
                 saved = wall_swaps.get(slot_key)
                 saved_name = saved[0] if saved is not None and saved[1] == band else None
@@ -758,8 +739,15 @@ class PB_OT_generate_building(bpy.types.Operator):
                 roof_z = floor_z_positions[props.floors - 1] + top_height
                 grain_deg = ROOF_GRAIN_ROTATION[props.roof_grain]
                 roof_index = 0
+                occupied = {
+                    (footprint.logical(u, props.size_x, props.extend_x),
+                     footprint.logical(v, props.size_y, props.extend_y))
+                    for u, v in footprint.cells(props)
+                }
                 for i in range(props.size_x):
                     for j in range(props.size_y):
+                        if (i, j) not in occupied:
+                            continue
                         roof_collection = _resolve_collection(
                             library, filepath, default_roof_collection, roof_swaps.get((i, j)), lost_modules,
                         )

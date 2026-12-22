@@ -16,6 +16,7 @@ SETTING_KEYS = (
     'library_path', 'style', 'size_x', 'size_y', 'floors', 'extend_x', 'extend_y',
     'module_size', 'module_height', 'include_underground', 'underground_height',
     'include_roof', 'roof_grain', 'use_corner_modules',
+    'shape', 'cut_corner', 'cut_side', 'cut_x', 'cut_y',
 )
 
 
@@ -203,6 +204,7 @@ class PB_OT_load_preset(bpy.types.Operator):
             )
             return {'CANCELLED'}
 
+        props.shape = 'RECT'  # presets saved before shapes existed have no 'shape'
         skipped = []
         for key in SETTING_KEYS:
             if key not in settings:

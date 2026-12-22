@@ -6,7 +6,7 @@
 
 ProcBuilder is a free Blender add-on for **quickly assembling buildings from ready-made modules**. You pick a set of modules (walls, roof, balconies...), enter the size, press one button, and a whole building appears. Then you can swap any part by hand to get the look you want.
 
-It is made for **game development and prototyping**: fast results and light geometry, not photorealistic architecture. The building is a plain rectangle with a flat roof; for any other shape, finish it by hand.
+It is made for **game development and prototyping**: fast results and light geometry, not photorealistic architecture. The plan is a rectangle, **L, T or U** (right angles only) with a flat roof; for any other shape, finish it by hand.
 
 ## What you need
 
@@ -28,6 +28,7 @@ It is made for **game development and prototyping**: fast results and light geom
 4. Press **Generate**. You can also click the **+** / **-** buttons around the house in the viewport (violet Length, green Width, blue Floors). Length and Width have buttons on both sides: the house grows on the side you click. Turn them off with **Viewport: Dimensions**. The panel shows the estimated triangle count before you press and the real one after.
 5. Change the numbers and press **Regenerate** to rebuild. Your manual swaps are kept where the slot still exists.
 6. Growing the house? **Repeat Last Row** / **Repeat Last Column** (on by default) make new floors and columns copy the last ones, with your swaps, instead of dropping in default modules.
+7. Need an L, T or U house? Pick it in **Shape**, then use the orange **+** / **-** buttons in the viewport to grow or shrink its parts.
 
 ![Size buttons around the building, module arrows and name on the selected block](docs/images/viewport.webp)
 
@@ -85,7 +86,7 @@ Quick tutorials for beginners are on the [website](https://ivanou-dzmitry.github
 
 ## Limits
 
-- Buildings are rectangular with a flat roof.
+- Plans are rectangle, L, T or U with 90° corners and a flat roof. Corner modules work on rectangles only.
 - No floor slabs between stories: only walls, the optional roof and the optional underground ring.
 - Corner pieces are supported only for the bottom and middle floors, and are off by default (**Use Corner Modules**).
 

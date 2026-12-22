@@ -1,6 +1,6 @@
 # ProcBuilder — Tutorial (v0.22.4)
 
-A Blender add-on that assembles a rectangular box-style building from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). 
+A Blender add-on that assembles a box-style building (rectangle, L, T or U) from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). 
 
 The add-on version is always shown in the panel header (`ProcBuilder vX.Y.Z`), making it easy to verify that a reinstall actually updated the add-on.
 
@@ -166,6 +166,19 @@ Generated 'Brick01' 5x3x3: 48 walls, 2 balconies, 15 roof tiles (65 instances),
 ```
 
 When **Floors** changes, the band for every floor is recalculated. For example, floor 2 can be `middle` in a five-floor building but become `top` when the building is reduced to three floors. If a roof is enabled, it always uses the actual height of the current top floor. Regenerate preserves manual swaps only when the slot's band remains the same. If the band changes, the slot receives the default module for its new band instead of keeping the old module, so a top module cannot accidentally keep an old middle module and place the roof at the wrong height.
+
+### Shape — L, T and U plans
+
+**Shape** sets the plan of the building. All corners are 90°, and the walls simply butt together, so no corner modules are needed.
+
+- **Rectangle** — the plain box.
+- **L** — one corner is cut out; **Corner** picks which (N is +Y, E is +X).
+- **T** — two corners are cut out on one **Side**.
+- **U** — a notch in the middle of one **Side**.
+
+**Cut X** / **Cut Y** set the size of the cut-out in modules (for T: of each of the two). The cut is limited so the building stays in one piece; if it is too small for the shape, the panel says so and you get a rectangle.
+
+In the viewport, the orange **+** / **-** pairs on the walls around a cut-out grow and shrink that part of the house. Swaps and balconies move with their wall. **Fill Selected Side** fills only the wall plane of the selected block. **Use Corner Modules** is available for rectangles only.
 
 ### Extend X / Extend Y — control where the building grows
 

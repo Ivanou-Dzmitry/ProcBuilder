@@ -1,5 +1,7 @@
 import bpy
 
+from . import footprint
+
 from . import export as pb_export
 from . import generator as pb_generator
 from . import presets as pb_presets
@@ -33,6 +35,17 @@ class PB_PT_main(bpy.types.Panel):
             row = split.row(align=True)
             row.prop(props, "extend_x", text="")
             row.prop(props, "extend_y", text="")
+            box.prop(props, "shape")
+            if props.shape != 'RECT':
+                box.prop(props, "cut_corner" if props.shape == 'L' else "cut_side")
+                row = box.row(align=True)
+                row.prop(props, "cut_x")
+                row.prop(props, "cut_y")
+                if not footprint.is_shaped(
+                    props.shape, props.size_x, props.size_y, props.cut_x, props.cut_y,
+                    props.cut_corner, props.cut_side,
+                ):
+                    box.label(text="Too small for this shape", icon='ERROR')
             row = box.row(align=True)
             row.prop(props, "module_size")
             row.prop(props, "module_height")
@@ -44,7 +57,9 @@ class PB_PT_main(bpy.types.Panel):
             row.prop(props, "include_roof", toggle=True)
             if props.include_roof:
                 row.prop(props, "roof_grain", text="")
-            box.prop(props, "use_corner_modules", toggle=True)
+            row = box.row()
+            row.enabled = props.shape == 'RECT'
+            row.prop(props, "use_corner_modules", toggle=True)
             row = box.row(align=True)
             row.prop(props, "repeat_last_row", toggle=True)
             row.prop(props, "repeat_last_column", toggle=True)
