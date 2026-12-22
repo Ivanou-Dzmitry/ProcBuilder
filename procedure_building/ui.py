@@ -38,7 +38,7 @@ class PB_PT_main(bpy.types.Panel):
             sub.operator("pb.set_shape", text=side, depress=props.wing_side == side).side = side
         if props.shape == 'L':
             names = ("West", "East") if props.wing_side in 'NS' else ("South", "North")
-            row = labelled("")
+            row = labelled("Wing at end:")
             for end, label in zip(('START', 'END'), names):
                 row.operator("pb.set_shape", text=label, depress=props.wing_end == end).end = end
         row = col.row(align=True)
