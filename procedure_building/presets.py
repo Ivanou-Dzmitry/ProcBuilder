@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import shutil
 
 import bpy
 
@@ -18,15 +19,34 @@ SETTING_KEYS = (
 )
 
 
+def _legacy_preset_dir():
+    """Where presets lived before 0.22.4: inside Blender's config directory."""
+    return bpy.utils.user_resource('CONFIG', path=os.path.join("ProcBuilder", "presets"))
+
+
+def _default_preset_dir(create=False):
+    """The extension's own user directory, which survives add-on updates. Running from
+    source (not installed as an extension) has no such directory."""
+    if not __package__.startswith("bl_ext."):
+        return _legacy_preset_dir()
+    return bpy.utils.extension_path_user(__package__, path="presets", create=create)
+
+
+def _copy_legacy_presets():
+    """One-time copy of presets saved by older versions; the originals are left in place."""
+    target = _default_preset_dir()
+    legacy = _legacy_preset_dir()
+    if target == legacy or os.path.isdir(target) or not os.path.isdir(legacy):
+        return
+    shutil.copytree(legacy, target)
+
+
 def resolve_preset_dir(props, create=False):
-    """The Folder field if set, else a ProcBuilder/presets folder inside Blender's own config
-    directory (survives add-on updates/reinstalls, unlike a folder inside the add-on)."""
+    """The Folder field if set, else the add-on's default presets folder."""
     if props.preset_dir:
         path = bpy.path.abspath(props.preset_dir)
     else:
-        path = bpy.utils.user_resource(
-            'CONFIG', path=os.path.join("ProcBuilder", "presets"), create=create,
-        )
+        path = _default_preset_dir(create=create)
     if create:
         os.makedirs(path, exist_ok=True)
     return path
@@ -230,6 +250,7 @@ classes = (PB_OT_save_preset, PB_OT_load_preset, PB_OT_open_preset_folder)
 
 
 def register():
+    _copy_legacy_presets()
     for cls in classes:
         bpy.utils.register_class(cls)
 

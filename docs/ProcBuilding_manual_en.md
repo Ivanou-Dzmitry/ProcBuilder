@@ -158,12 +158,11 @@ The result is a `Building` collection. Floor 0 uses the `bottom` band, the last 
 
 The panel also displays **Last build: ~X tris**, which is the actual triangle count for the generated building. This value updates automatically after **Swap Selected**, **Swap All Matching**, **Fill Selected Side**, and **Add Balcony to Selected**, without requiring a full Regenerate, because these operations change the modules in the build and therefore its polygon count.
 
-The panel displays triangles only to keep the UI compact. On Windows, the Blender **system console** (`Window → Toggle System Console`) prints a full report after every Generate/Regenerate, including wall/balcony/roof breakdown, vertex count, and the triangle-count difference from the previous build (`was N → +/-M`), for example:
+The panel displays triangles only to keep the UI compact. Every Generate/Regenerate also writes a full report to Blender's **Info** editor, including wall/balcony/roof counts, vertex count, and the triangle-count difference from the previous build (`was N → +/-M`), for example:
 
 ```text
-[ProcBuilder] Generated 'Brick01' 5x3x3: 48 walls, 2 balconies, 15 roof tiles
-(65 instances) - ~12,400 triangles (was 9,800 → +2,600), ~6,800 vertices
-(exact export count may differ slightly after vertex welding)
+Generated 'Brick01' 5x3x3: 48 walls, 2 balconies, 15 roof tiles (65 instances),
+~12,400 triangles (was 9,800 → +2,600), ~6,800 vertices
 ```
 
 When **Floors** changes, the band for every floor is recalculated. For example, floor 2 can be `middle` in a five-floor building but become `top` when the building is reduced to three floors. If a roof is enabled, it always uses the actual height of the current top floor. Regenerate preserves manual swaps only when the slot's band remains the same. If the band changes, the slot receives the default module for its new band instead of keeping the old module, so a top module cannot accidentally keep an old middle module and place the roof at the wrong height.
@@ -325,10 +324,11 @@ The **Presets** section (bottom of the panel, collapsed by default):
   no longer present in the library falls back to the style's default one.
 - **Open Preset Folder** — opens the presets folder in the OS file browser.
 - **Folder** — where presets are saved to and read from. Empty means a
-  `ProcBuilder/presets` folder inside Blender's config directory (on Windows:
-  `%APPDATA%\Blender Foundation\Blender\<version>\config\ProcBuilder\presets`),
-  which survives add-on updates. You can point it elsewhere - e.g. your
-  project folder, so presets live next to the rest of your files.
+  `presets` folder inside the extension's own user directory, which survives
+  add-on updates (**Open Preset Folder** shows it). Uninstalling the add-on may
+  remove it, so point **Folder** elsewhere - e.g. your project folder - if the
+  presets matter. Presets saved by versions before 0.22.4 are copied there
+  automatically.
 
 A preset stores the **library path exactly as it was set** - if the files
 moved to another drive, edit the path in the `.json` itself, or in the

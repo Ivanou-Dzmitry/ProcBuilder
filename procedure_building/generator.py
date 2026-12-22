@@ -804,13 +804,14 @@ class PB_OT_generate_building(bpy.types.Operator):
         if previous_tris is not None:
             diff = total_tris - previous_tris
             delta = f" (was {previous_tris:,} → {diff:+,})"
-        print(
-            f"[ProcBuilder] Generated '{props.style}' {props.size_x}x{props.size_y}x{props.floors}: "
-            f"{role_counts['wall']} walls, {role_counts['balcony']} balconies, "
-            f"{role_counts['roof']} roof tiles ({total_instances} instances) - "
-            f"~{total_tris:,} triangles{delta}, ~{total_verts:,} vertices "
-            "(exact export count may differ slightly after vertex welding)"
-        )
+        if not lost_modules:  # keep that warning as the last message shown
+            self.report(
+                {'INFO'},
+                f"Generated '{props.style}' {props.size_x}x{props.size_y}x{props.floors}: "
+                f"{role_counts['wall']} walls, {role_counts['balcony']} balconies, "
+                f"{role_counts['roof']} roof tiles ({total_instances} instances), "
+                f"~{total_tris:,} triangles{delta}, ~{total_verts:,} vertices",
+            )
 
         return {'FINISHED'}
 
