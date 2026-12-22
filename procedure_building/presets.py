@@ -127,7 +127,7 @@ def _collect_customizations(band_map):
     return walls, roofs, balcony_list
 
 
-class PB_OT_save_preset(bpy.types.Operator):
+class PB_OT_save_preset(pb_generator.NeedsCurrentBuilding, bpy.types.Operator):
     bl_idname = "pb.save_preset"
     bl_label = "Save Preset"
     bl_description = (

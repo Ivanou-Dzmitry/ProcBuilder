@@ -363,6 +363,34 @@ def estimate_stats(props):
     return sum(band_counts.values()), total_tris, total_verts
 
 
+STALE_MESSAGE = "Library or style changed: press Regenerate first"
+
+
+def is_stale(props):
+    """Whether the building in the scene was built from another library or style than the one
+    now chosen. Editing it then would mix two module sets, possibly on different grids."""
+    from . import library
+
+    root = bpy.data.objects.get(BUILDING_ROOT_NAME)
+    if root is None or 'pb_style' not in root:
+        return False
+    return (
+        not library.same_file(root.get('pb_library_path', ""), props.library_path)
+        or root['pb_style'] != props.style
+    )
+
+
+class NeedsCurrentBuilding:
+    """Operator mix-in: greyed out while the building is stale."""
+
+    @classmethod
+    def poll(cls, context):
+        if is_stale(context.scene.pb_props):
+            cls.poll_message_set(STALE_MESSAGE)
+            return False
+        return True
+
+
 def _clear_existing_building():
     col = bpy.data.collections.get(BUILDING_COLLECTION_NAME)
     if col is None:
@@ -534,10 +562,7 @@ class PB_OT_generate_building(bpy.types.Operator):
 
         # Another library or style is another set of modules: build from scratch, as the first
         # time, rather than carrying over blocks of the old set.
-        new_module_set = previous_root is not None and (
-            previous_root.get('pb_style') != props.style
-            or not library.same_file(previous_root.get('pb_library_path', ""), props.library_path)
-        )
+        new_module_set = is_stale(props)
 
         if _PENDING_STATE is not None:
             wall_swaps, roof_swaps, balcony_snapshots = _PENDING_STATE

@@ -155,7 +155,7 @@ class PB_OT_set_shape(bpy.types.Operator):
         return bpy.ops.pb.generate_building()
 
 
-class PB_OT_resize_wing(bpy.types.Operator):
+class PB_OT_resize_wing(pb_generator.NeedsCurrentBuilding, bpy.types.Operator):
     bl_idname = "pb.resize_wing"
     bl_label = "Resize Wing"
     bl_options = {'REGISTER', 'UNDO'}
@@ -188,7 +188,7 @@ class PB_OT_resize_wing(bpy.types.Operator):
         return _rebuild_following(props, old_walls)
 
 
-class PB_OT_resize(bpy.types.Operator):
+class PB_OT_resize(pb_generator.NeedsCurrentBuilding, bpy.types.Operator):
     bl_idname = "pb.resize"
     bl_label = "Resize Building"
     bl_options = {'REGISTER', 'UNDO'}
@@ -263,7 +263,7 @@ def _style_of(obj):
     return parts[2] if len(parts) == 3 else None
 
 
-class PB_OT_cycle_module(bpy.types.Operator):
+class PB_OT_cycle_module(pb_generator.NeedsCurrentBuilding, bpy.types.Operator):
     bl_idname = "pb.cycle_module"
     bl_label = "Previous / Next Module"
     bl_options = {'REGISTER', 'UNDO'}
@@ -425,6 +425,7 @@ class PB_GGT_controls(bpy.types.GizmoGroup):
         return (
             props is not None and (props.show_size_controls or props.show_module_controls)
             and bpy.data.collections.get(pb_generator.BUILDING_COLLECTION_NAME) is not None
+            and not pb_generator.is_stale(props)  # no editing until it is regenerated
         )
 
     def _button(self, icon, color, radius, operator, **op_props):

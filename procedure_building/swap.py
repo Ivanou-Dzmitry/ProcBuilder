@@ -1,6 +1,7 @@
 import bpy
 
 from . import footprint
+from .generator import NeedsCurrentBuilding
 
 
 def _library_filepath(context):
@@ -8,7 +9,7 @@ def _library_filepath(context):
     return bpy.path.abspath(props.library_path) if props.library_path else ""
 
 
-class PB_OT_swap_module(bpy.types.Operator):
+class PB_OT_swap_module(NeedsCurrentBuilding, bpy.types.Operator):
     bl_idname = "pb.swap_module"
     bl_label = "Swap Module"
     bl_description = (
@@ -71,7 +72,7 @@ class PB_OT_swap_module(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class PB_OT_fill_side(bpy.types.Operator):
+class PB_OT_fill_side(NeedsCurrentBuilding, bpy.types.Operator):
     bl_idname = "pb.fill_side"
     bl_label = "Fill Selected Side"
     bl_description = (
@@ -128,7 +129,7 @@ class PB_OT_fill_side(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class PB_OT_add_balcony(bpy.types.Operator):
+class PB_OT_add_balcony(NeedsCurrentBuilding, bpy.types.Operator):
     bl_idname = "pb.add_balcony"
     bl_label = "Add Balcony"
     bl_description = "Attach a balcony module to every selected wall block"

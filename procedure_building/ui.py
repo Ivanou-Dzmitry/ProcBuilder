@@ -92,6 +92,11 @@ class PB_PT_main(bpy.types.Panel):
                 box.label(text=f"Estimate: {count} modules, ~{tris:,} tris")
 
             exists = bpy.data.collections.get("Building") is not None
+            if exists and pb_generator.is_stale(props):
+                warning = box.column(align=True)
+                warning.alert = True
+                warning.label(text="Library or style changed.", icon='ERROR')
+                warning.label(text="Press Regenerate to rebuild.", icon='BLANK1')
             big = box.row()
             big.scale_y = 2.0
             big.operator(
