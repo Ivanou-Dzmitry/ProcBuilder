@@ -47,7 +47,7 @@ Click a block of the building. In **Edit Block**:
 
 ### Repeat a building later
 
-Open **Presets** and press **Save Preset**. The file is named after the building, for example `t01_3x23x6_v001.json`, and stores all settings and your manual edits. **Load Preset** rebuilds that building; **Open Preset Folder** shows where the files are.
+Open **Presets** and press **Save Preset**. The file is named after the building, for example `t01_R_3x23x6_v001.json`, and stores all settings and your manual edits. **Load Preset** rebuilds that building; **Open Preset Folder** shows where the files are.
 
 ### Use it in a game engine
 

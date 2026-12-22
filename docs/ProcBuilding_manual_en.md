@@ -326,7 +326,8 @@ The **Presets** section (bottom of the panel, collapsed by default):
     module aren't written - they come back as the default on load anyway.
 
   The file name is built from the building's parameters:
-  `<style>_<Length>x<Width>x<Floors>_v001.json`, e.g. `t01_3x23x6_v001.json`.
+  `<style>_<type>_<Length>x<Width>x<Floors>_v001.json`, where type is `R`, `L`,
+  `T` or `U`, e.g. `t01_R_3x23x6_v001.json`.
   The label under the button always shows the next file name (**Saves as**).
   Saving again with the same parameters **never overwrites** an earlier file:
   it creates `_v002`, `_v003`... (same as Export). With no building in the

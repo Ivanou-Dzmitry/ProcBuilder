@@ -5,6 +5,7 @@ import shutil
 
 import bpy
 
+from . import footprint
 from . import generator as pb_generator
 from .export import _sanitize_filename
 
@@ -54,8 +55,12 @@ def resolve_preset_dir(props, create=False):
 
 
 def preset_base_name(props):
-    """<style>_<length>x<width>x<floors>, so a preset is recognizable at a glance."""
-    return _sanitize_filename(f"{props.style}_{props.size_x}x{props.size_y}x{props.floors}")
+    """<style>_<type>_<length>x<width>x<floors> (type R, L, T or U), so a preset is
+    recognizable at a glance."""
+    kind = props.shape if footprint.is_shaped(props) else 'R'
+    return _sanitize_filename(
+        f"{props.style}_{kind}_{props.size_x}x{props.size_y}x{props.floors}"
+    )
 
 
 def next_preset_filename(props):
