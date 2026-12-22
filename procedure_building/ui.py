@@ -17,7 +17,12 @@ class PB_PT_main(bpy.types.Panel):
     bl_category = "ProcBuilder"
 
     def _draw_shape(self, col, props):
-        row = col.row(align=True)
+        def labelled(text):
+            split = col.split(factor=0.3, align=True)
+            split.label(text=text)
+            return split.row(align=True)
+
+        row = labelled("Type:")
         for shape, label in (('RECT', "Rect"), ('L', "L"), ('T', "T"), ('U', "U")):
             sub = row.row(align=True)
             sub.enabled = shape == 'RECT' or footprint.fits(props, 'N') or footprint.fits(props, 'E')
@@ -26,14 +31,14 @@ class PB_PT_main(bpy.types.Panel):
             col.label(text=f"L / T / U need a side of {footprint.MIN_SIDE}+ modules", icon='INFO')
         if props.shape == 'RECT':
             return
-        row = col.row(align=True)
+        row = labelled("Orientation:")
         for side in 'NESW':
             sub = row.row(align=True)
             sub.enabled = footprint.fits(props, side)
             sub.operator("pb.set_shape", text=side, depress=props.wing_side == side).side = side
         if props.shape == 'L':
             names = ("West", "East") if props.wing_side in 'NS' else ("South", "North")
-            row = col.row(align=True)
+            row = labelled("")
             for end, label in zip(('START', 'END'), names):
                 row.operator("pb.set_shape", text=label, depress=props.wing_end == end).end = end
         row = col.row(align=True)

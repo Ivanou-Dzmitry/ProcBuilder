@@ -49,7 +49,8 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
         description="Blend file containing PB_<band>_<Style> module collections",
         subtype='FILE_PATH',
     )
-    style: bpy.props.EnumProperty(name="Style", items=get_style_items)
+    style: bpy.props.EnumProperty(name="Style", description="Which set of modules from the library the house is built from",
+        items=get_style_items)
     size_x: bpy.props.IntProperty(
         name="Length", description="Length in modules", default=3, min=1)
     size_y: bpy.props.IntProperty(
@@ -126,13 +127,15 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
     wing_side: bpy.props.EnumProperty(
         name="Side",
         description="The side the wings stick out of (N is +Y, E is +X)",
-        items=[('N', "North", ""), ('E', "East", ""), ('S', "South", ""), ('W', "West", "")],
+        items=[('N', "North", "Wings on the +Y side"), ('E', "East", "Wings on the +X side"),
+               ('S', "South", "Wings on the -Y side"), ('W', "West", "Wings on the -X side")],
         default='S',
     )
     wing_end: bpy.props.EnumProperty(
         name="End",
         description="Which end of the side the L wing is on",
-        items=[('START', "West / South", ""), ('END', "East / North", "")],
+        items=[('START', "West / South", "Wing at the West end (South, if the wings are on E or W)"),
+               ('END', "East / North", "Wing at the East end (North, if the wings are on E or W)")],
         default='END',
     )
     wing_width: bpy.props.IntProperty(
@@ -162,8 +165,8 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
         name="Roof Grain",
         description="Which grid axis the roof tiles are oriented along",
         items=[
-            ('X', "Along Length (X)", ""),
-            ('Y', "Along Width (Y)", ""),
+            ('X', "Along Length (X)", "Roof tiles run along Length"),
+            ('Y', "Along Width (Y)", "Roof tiles run along Width"),
         ],
     )
     include_underground: bpy.props.BoolProperty(
@@ -182,8 +185,12 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
         soft_max=1.0,
         subtype='DISTANCE',
     )
-    swap_style: bpy.props.EnumProperty(name="Replace with", items=get_swap_style_items)
-    balcony_style: bpy.props.EnumProperty(name="Balcony", items=get_balcony_style_items)
+    swap_style: bpy.props.EnumProperty(name="Replace with",
+        description="Module style that Swap Selected, Swap All Matching and Fill Selected Side put in",
+        items=get_swap_style_items)
+    balcony_style: bpy.props.EnumProperty(name="Balcony",
+        description="Balcony, awning or other add-on piece to attach to the selected walls",
+        items=get_balcony_style_items)
     export_name: bpy.props.StringProperty(
         name="Name",
         description="Filename (without extension) for the exported FBX",
@@ -192,7 +199,7 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
     preset_dir: bpy.props.StringProperty(
         name="Folder",
         description="Where presets are saved and loaded from. Leave empty to use "
-                    "ProcBuilder/presets inside Blender's own config folder",
+                    "the add-on's own user folder",
         subtype='DIR_PATH',
         default="",
     )
@@ -210,6 +217,7 @@ class PB_SceneProperties(bpy.types.PropertyGroup):
     )
     module_role: bpy.props.EnumProperty(
         name="Role",
+        description="Where the module goes: ground floor, middle floors, top floor, balcony, roof or underground row",
         items=[
             ('bottom', "Bottom", ""),
             ('middle', "Middle", ""),

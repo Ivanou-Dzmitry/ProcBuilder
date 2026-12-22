@@ -111,12 +111,28 @@ def _rebuild_following(props, old_walls):
 class PB_OT_set_shape(bpy.types.Operator):
     bl_idname = "pb.set_shape"
     bl_label = "Set Building Shape"
-    bl_description = "Change the plan of the building and rebuild it"
     bl_options = {'REGISTER', 'UNDO'}
 
     shape: bpy.props.StringProperty(options={'SKIP_SAVE'})
     side: bpy.props.StringProperty(options={'SKIP_SAVE'})
     end: bpy.props.StringProperty(options={'SKIP_SAVE'})
+
+    @classmethod
+    def description(cls, context, properties):
+        """One tooltip per button."""
+        if properties.side:
+            name = {'N': "north (+Y)", 'E': "east (+X)", 'S': "south (-Y)", 'W': "west (-X)"}[properties.side]
+            return f"Wings stick out of the {name} side. It must be {footprint.MIN_SIDE}+ modules long"
+        if properties.end:
+            along_x = context.scene.pb_props.wing_side in ('N', 'S')
+            start, stop = ("west", "east") if along_x else ("south", "north")
+            return f"Put the wing at the {start if properties.end == 'START' else stop} end of the side"
+        return {
+            'RECT': "Plain rectangle, Length x Width",
+            'L': "L plan: one wing at the end of a side (2 x 2 to start with)",
+            'T': "T plan: one wing in the middle of a side (2 x 2 to start with)",
+            'U': "U plan: two wings at both ends of a side (2 x 2 to start with)",
+        }.get(properties.shape, "Change the plan of the building")
 
     def execute(self, context):
         props = context.scene.pb_props
