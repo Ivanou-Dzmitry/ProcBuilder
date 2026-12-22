@@ -234,6 +234,12 @@ class PB_OT_load_preset(bpy.types.Operator):
         if result != {'FINISHED'}:
             return {'CANCELLED'}
 
+        # A preset builds from the origin: the side + / - buttons shift the root to keep the
+        # far end in place, and that shift belongs to the previous building, not this one.
+        root = bpy.data.objects.get(pb_generator.BUILDING_ROOT_NAME)
+        if root is not None:
+            root.location.x = root.location.y = 0.0
+
         if skipped:
             self.report({'WARNING'}, f"Preset values not applied: {', '.join(skipped)}")
         else:
