@@ -1,4 +1,4 @@
-# ProcBuilder — Tutorial (v0.22.3)
+# ProcBuilder — Tutorial (v0.22.4)
 
 A Blender add-on that assembles a rectangular box-style building from your modules (bottom/middle/top/roof/underground/balcony, using an N×N m grid), lets you select and replace individual blocks, and exports the finished building as a single clean mesh (FBX, for Unity and other engines). 
 

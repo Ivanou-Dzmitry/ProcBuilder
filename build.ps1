@@ -16,6 +16,7 @@ New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
 foreach ($f in $files) {
     Copy-Item (Join-Path $root "procedure_building\$f") (Join-Path $tempDir $f)
 }
+Copy-Item (Join-Path $root "LICENSE") (Join-Path $tempDir "LICENSE")
 
 Compress-Archive -Path (Join-Path $tempDir "*") -DestinationPath $zipPath
 Remove-Item $tempDir -Recurse -Force

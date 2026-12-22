@@ -96,4 +96,4 @@ ProcBuilder — бесплатный аддон для Blender, который *
 
 ## Лицензия
 
-GPL-3.0-or-later.
+[GNU General Public License v3.0 or later](http://www.gnu.org/licenses/gpl-3.0.html)
